@@ -34,6 +34,7 @@ TEST_CASE(SettingsManager_SaveThenLoadRoundTripsAllFields) {
     settings.lenientWriteCodeTolerance = true;
     settings.fullExplanationDetail = false;
     settings.dailyReviewQuestionCap = 35;
+    settings.dailyGoalQuestionCount = 45;
     settings.colorEnabled = false;
     settings.audioAlertEnabled = true;
     settings.quickTestQuestionCount = 12;
@@ -49,6 +50,7 @@ TEST_CASE(SettingsManager_SaveThenLoadRoundTripsAllFields) {
     CHECK(result.settings.lenientWriteCodeTolerance == true);
     CHECK(result.settings.fullExplanationDetail == false);
     CHECK(result.settings.dailyReviewQuestionCap == 35);
+    CHECK(result.settings.dailyGoalQuestionCount == 45);
     CHECK(result.settings.colorEnabled == false);
     CHECK(result.settings.audioAlertEnabled == true);
     CHECK(result.settings.quickTestQuestionCount == 12);

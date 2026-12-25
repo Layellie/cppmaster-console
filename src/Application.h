@@ -6,8 +6,10 @@
 #include <vector>
 
 #include "AchievementTracker.h"
+#include "ActivityTracker.h"
 #include "AppContext.h"
 #include "CodeExerciseManager.h"
+#include "CodeRunner.h"
 #include "ConsoleUI.h"
 #include "GeneratedQuestionValidator.h"
 #include "GeneratorCatalog.h"
@@ -46,6 +48,9 @@ private:
     void showMistakeReview();
     void showStatistics();
     void runDailyReview();
+    void runWeakTopics();
+    void searchTopic();
+    void showCheatSheet();
     void runQuickTest();
     void showAchievements();
     void showExamMenu();
@@ -61,7 +66,9 @@ private:
     ProgressManager progressManager_;
     MistakeTracker mistakes_;
     AchievementTracker achievements_;
+    ActivityTracker activity_;
     CodeExerciseManager codeExercises_;
+    CodeRunner codeRunner_;
     QuestionGenerationEngine generationEngine_;
     // Owns every generator; GeneratorRegistry below stores non-owning
     // pointers into these, so this must be declared first and outlive it.
@@ -72,7 +79,7 @@ private:
     Settings settings_;
     SettingsManager settingsManager_;
     std::mt19937_64 randomEngine_;
-    // Well above static question IDs (1..2908) so generated Quick Test
+    // Well above static question IDs (1..3488) so generated Quick Test
     // questions can never collide with persisted static mistake records.
     int nextGeneratedQuestionId_ = 1'000'000;
     bool running_ = true;

@@ -37,7 +37,7 @@ void exportProgress(AppContext& context) {
 
     const std::string sourcePaths[] = {
         kProgressFilePath, kMistakesFilePath, kAchievementsFilePath, kGeneratedHistoryFilePath,
-        kSettingsFilePath,
+        kSettingsFilePath, kActivityFilePath,
     };
     int copiedCount = 0;
     for (const std::string& sourcePath : sourcePaths) {
@@ -75,6 +75,7 @@ void importProgress(AppContext& context) {
         "achievements.txt",
         "generated_question_history.txt",
         "settings.txt",
+        "activity.txt",
     };
     int copiedCount = 0;
     std::error_code errorCode;
@@ -122,7 +123,7 @@ void showSettingsScreen(AppContext& context) {
             4, "Açıklama detay seviyesini değiştir" +
                    toggleState(context.ui, context.settings.fullExplanationDetail, "Tam", "Kısa"));
         context.ui.printMenuItem(
-            5, "Günlük soru hedefini değiştir" +
+            5, "Günlük Tekrar soru sınırını değiştir" +
                    settingState(
                        context.ui, std::to_string(context.settings.dailyReviewQuestionCap),
                        TextColor::Yellow));
@@ -144,6 +145,11 @@ void showSettingsScreen(AppContext& context) {
                     settingState(
                         context.ui, std::to_string(context.settings.topicQuizQuestionCount),
                         TextColor::Yellow));
+        context.ui.printMenuItem(
+            12, "Günlük soru hedefini değiştir" +
+                    settingState(
+                        context.ui, std::to_string(context.settings.dailyGoalQuestionCount),
+                        TextColor::Yellow));
         context.ui.printMenuItem(0, "Geri dön");
         context.ui.printLine("");
         context.ui.printLine(context.ui.colorize("Seçimin:", TextColor::Green));
@@ -154,7 +160,7 @@ void showSettingsScreen(AppContext& context) {
             }
         };
 
-        const int choice = context.ui.readMenuChoice(0, 11);
+        const int choice = context.ui.readMenuChoice(0, 12);
         if (context.ui.isInputClosed()) {
             break;
         }
@@ -177,7 +183,7 @@ void showSettingsScreen(AppContext& context) {
                 saveSettings();
                 break;
             case 5: {
-                context.ui.printLine("Yeni günlük soru hedefini gir (1-100):");
+                context.ui.printLine("Yeni Günlük Tekrar soru sınırını gir (1-100):");
                 const int newCap = context.ui.readMenuChoice(1, 100);
                 if (context.ui.isInputClosed()) {
                     inSettingsMenu = false;
@@ -225,6 +231,17 @@ void showSettingsScreen(AppContext& context) {
                     break;
                 }
                 context.settings.topicQuizQuestionCount = newCount;
+                saveSettings();
+                break;
+            }
+            case 12: {
+                context.ui.printLine("Yeni günlük soru hedefini gir (1-200):");
+                const int newGoal = context.ui.readMenuChoice(1, 200);
+                if (context.ui.isInputClosed()) {
+                    inSettingsMenu = false;
+                    break;
+                }
+                context.settings.dailyGoalQuestionCount = newGoal;
                 saveSettings();
                 break;
             }

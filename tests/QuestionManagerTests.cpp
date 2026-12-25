@@ -2,15 +2,7 @@
 
 #include <unordered_set>
 
-#include "ExamContent.h"
 #include "TestRunner.h"
-
-TEST_CASE(QuestionManager_EveryExamQuestionIdResolves) {
-    QuestionManager manager;
-    for (const int questionId : examQuestionIdsForSection(1)) {
-        CHECK(manager.findById(questionId).has_value());
-    }
-}
 
 TEST_CASE(QuestionManager_NoDuplicateQuestionIds) {
     QuestionManager manager;

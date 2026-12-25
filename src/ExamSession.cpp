@@ -21,8 +21,8 @@ struct ExamPlan {
     std::string heading;
     std::string lockedMessage;
     // Ids only, not Lesson copies: the gate just counts completed
-    // topics, and the final exam would otherwise deep-copy all 100
-    // lessons (each carrying its explanation, example code and
+    // topics, and the final exam would otherwise deep-copy every
+    // lesson (each carrying its explanation, example code and
     // explanation/mistake vectors) to read one status per topic.
     std::vector<int> gatingTopicIds;
     std::vector<int> questionIds;
@@ -136,7 +136,9 @@ void runSectionExam(AppContext& context, int sectionId) {
     for (const Lesson& lesson : sectionLessons) {
         plan.gatingTopicIds.push_back(lesson.id);
     }
-    plan.questionIds = examQuestionIdsForSection(sectionId);
+    plan.questionIds = pickExamQuestionIds(
+        context.questions, plan.gatingTopicIds, kSectionExamQuestionsPerTopic,
+        context.randomEngine);
     plan.sectionIdToRecordOnPass = sectionId;
     runExam(context, plan);
 }
@@ -152,9 +154,10 @@ void runFinalExam(AppContext& context) {
     for (const Lesson& lesson : context.lessons.allLessons()) {
         plan.gatingTopicIds.push_back(lesson.id);
     }
-    plan.questionIds = finalExamQuestionIds();
-    // Deliberately 0: there is no "section 11" milestone to record for the
-    // general final exam.
+    plan.questionIds = pickExamQuestionIds(
+        context.questions, pickFinalExamTopicIds(plan.gatingTopicIds, context.randomEngine), 1,
+        context.randomEngine);
+    // Deliberately 0: the general final exam belongs to no section.
     plan.sectionIdToRecordOnPass = 0;
     runExam(context, plan);
 }

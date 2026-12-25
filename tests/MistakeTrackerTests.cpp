@@ -91,3 +91,72 @@ TEST_CASE(MistakeTracker_CountTracksDistinctMistakeRecords) {
     tracker.recordWrong(20);
     CHECK(tracker.count() == 2);
 }
+
+TEST_CASE(MistakeTracker_ReviewIntervalsGrowUntilTheQuestionIsLearned) {
+    MistakeTracker tracker;
+    tracker.recordWrong(1, 100);
+    int today = 101;
+    for (const int interval : {3, 7, 14, 30}) {
+        CHECK(tracker.dueMistakes(today - 1).empty());
+        CHECK(tracker.dueMistakes(today).size() == 1);
+        tracker.recordCorrectRetry(1, today);
+        CHECK(tracker.findMistake(1)->nextReviewDay == today + interval);
+        today += interval;
+    }
+    tracker.recordCorrectRetry(1, today);
+    CHECK(!tracker.hasMistake(1));
+    CHECK(!tracker.nextReviewDay().has_value());
+}
+
+TEST_CASE(MistakeTracker_EarlyCorrectAnswerDoesNotAdvanceTheSchedule) {
+    MistakeTracker tracker;
+    tracker.recordWrong(1, 100);
+    tracker.recordCorrectRetry(1, 100);
+    CHECK(tracker.findMistake(1)->reviewStage == 0);
+    CHECK(tracker.findMistake(1)->nextReviewDay == 101);
+    CHECK(tracker.findMistake(1)->correctAfterWrongCount == 1);
+}
+
+TEST_CASE(MistakeTracker_WrongAnswerRestartsTheSchedule) {
+    MistakeTracker tracker;
+    tracker.recordWrong(1, 100);
+    tracker.recordCorrectRetry(1, 101);
+    tracker.recordCorrectRetry(1, 104);
+    CHECK(tracker.findMistake(1)->reviewStage == 2);
+    tracker.recordWrong(1, 111);
+    CHECK(tracker.findMistake(1)->reviewStage == 0);
+    CHECK(tracker.findMistake(1)->nextReviewDay == 112);
+}
+
+TEST_CASE(MistakeTracker_DueMistakesPutsTheMostOverdueFirst) {
+    MistakeTracker tracker;
+    tracker.recordWrong(1, 105);
+    tracker.recordWrong(2, 100);
+    tracker.recordWrong(3, 200);
+    const auto due = tracker.dueMistakes(110);
+    CHECK(due.size() == 2);
+    CHECK(due.front().questionId == 2);
+    CHECK(*tracker.nextReviewDay() == 101);
+}
+
+TEST_CASE(MistakeTracker_ScheduleSurvivesSavingAndOldFilesAreDueAtOnce) {
+    const std::string path = "tests/test_data/mistakes_schedule.txt";
+    const std::string backup = "tests/test_data/mistakes_schedule_backup.txt";
+    MistakeTracker tracker;
+    tracker.recordWrong(5, 100);
+    tracker.recordCorrectRetry(5, 101);
+    CHECK(tracker.saveToFile(path));
+    MistakeTracker loaded;
+    CHECK(!loaded.loadFromFile(path, backup));
+    CHECK(loaded.findMistake(5)->reviewStage == 1);
+    CHECK(loaded.findMistake(5)->nextReviewDay == 104);
+
+    std::ofstream(path, std::ios::trunc) << "mistake 9 1700000000 1700000000 2 1\n";
+    CHECK(!loaded.loadFromFile(path, backup));
+    CHECK(loaded.dueMistakes(1).size() == 1);
+
+    std::ofstream(path, std::ios::trunc) << "mistake 9 1700000000 1700000000 2 1 99 5\n";
+    CHECK(loaded.loadFromFile(path, backup));
+    std::filesystem::remove(path);
+    std::filesystem::remove(backup);
+}

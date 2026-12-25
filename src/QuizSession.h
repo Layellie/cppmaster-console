@@ -10,4 +10,6 @@ AnswerResult askOneQuestion(
 void runTopicQuizSession(AppContext& context, int topicId);
 void runMistakeReviewSession(AppContext& context);
 void runDailyReviewSession(AppContext& context);
+// Mixed questions from the topics with the lowest recent success rate.
+void runWeakTopicsSession(AppContext& context);
 void runQuickTestSession(AppContext& context);

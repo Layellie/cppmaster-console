@@ -3,7 +3,9 @@
 #include <random>
 
 #include "AchievementTracker.h"
+#include "ActivityTracker.h"
 #include "CodeExerciseManager.h"
+#include "CodeRunner.h"
 #include "ConsoleUI.h"
 #include "GeneratedQuestionValidator.h"
 #include "GeneratorRegistry.h"
@@ -30,6 +32,9 @@ inline constexpr const char* kGeneratedHistoryBackupPath =
 inline constexpr const char* kGenerationLogFilePath = "data/question_generation.log";
 inline constexpr const char* kSettingsFilePath = "data/settings.txt";
 inline constexpr const char* kSettingsBackupPath = "data/settings_corrupted_backup.txt";
+inline constexpr const char* kActivityFilePath = "data/activity.txt";
+inline constexpr const char* kActivityBackupPath = "data/activity_corrupted_backup.txt";
+inline constexpr const char* kSolutionsDirectory = "data/cozumler";
 
 struct AppContext {
     ConsoleUI& ui;
@@ -40,7 +45,9 @@ struct AppContext {
     const ProgressManager& progressManager;
     MistakeTracker& mistakes;
     AchievementTracker& achievements;
+    ActivityTracker& activity;
     const CodeExerciseManager& codeExercises;
+    CodeRunner& codeRunner;
     QuestionGenerationEngine& generationEngine;
     const GeneratorRegistry& generatorRegistry;
     GeneratorScoring& generatorScoring;
@@ -53,4 +60,5 @@ struct AppContext {
 
 void ensureDataDirectoryExists(const ConsoleUI& ui);
 void saveProgress(AppContext& context);
+[[nodiscard]] bool isTopicReachable(const AppContext& context, int topicId);
 void awardXpAndCheckLevelUp(AppContext& context, int amount);

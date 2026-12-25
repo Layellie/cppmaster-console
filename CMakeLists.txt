@@ -94,6 +94,22 @@ add_library(CppMasterConsoleLib STATIC
     src/generators/IntArithmeticPredictGenerator.cpp
     src/generators/BoolOutputPredictGenerator.h
     src/generators/BoolOutputPredictGenerator.cpp
+    src/ActivityTracker.h
+    src/ActivityTracker.cpp
+    src/Calendar.h
+    src/Calendar.cpp
+    src/CodeRunner.h
+    src/CodeRunner.cpp
+    src/ProcessRunner.h
+    src/ProcessRunner.cpp
+    src/QuestionPresentation.h
+    src/QuestionPresentation.cpp
+    src/StudyTools.h
+    src/StudyTools.cpp
+    src/TextEncoding.h
+    src/TextEncoding.cpp
+    src/TopicSearch.h
+    src/TopicSearch.cpp
     src/AppContext.h
     src/AppContext.cpp
     src/MenuFormatting.h
@@ -172,7 +188,14 @@ enable_testing()
 
 add_executable(CppMasterConsoleTests
     tests/TestRunner.h
+    tests/CrashReporting.h
     tests/main.cpp
+    tests/TestSelfPath.h
+    tests/ActivityTrackerTests.cpp
+    tests/CalendarTests.cpp
+    tests/ProcessRunnerTests.cpp
+    tests/QuestionPresentationTests.cpp
+    tests/TopicSearchTests.cpp
     tests/FnvHashTests.cpp
     tests/LevelSystemTests.cpp
     tests/TopicLockTests.cpp
@@ -221,6 +244,26 @@ apply_strict_warnings(CppMasterConsoleTests)
 
 add_test(NAME CppMasterConsoleTests COMMAND CppMasterConsoleTests)
 
+# Compiles the sample solution of every code exercise with the compiler the
+# app would find for a learner, and skips itself when there is none. Split in
+# parts so `ctest -j` can run them side by side.
+add_executable(CppMasterConsoleExerciseTests
+    tests/CrashReporting.h
+    tests/ExerciseTests/main.cpp
+)
+target_link_libraries(CppMasterConsoleExerciseTests PRIVATE CppMasterConsoleLib)
+target_include_directories(CppMasterConsoleExerciseTests PRIVATE tests)
+apply_strict_warnings(CppMasterConsoleExerciseTests)
+
+set(EXERCISE_TEST_PARTS 4)
+math(EXPR LAST_EXERCISE_TEST_PART "${EXERCISE_TEST_PARTS} - 1")
+foreach(part RANGE ${LAST_EXERCISE_TEST_PART})
+    add_test(NAME CppMasterConsoleExerciseTests_${part}
+        COMMAND CppMasterConsoleExerciseTests ${part} ${EXERCISE_TEST_PARTS})
+    set_tests_properties(CppMasterConsoleExerciseTests_${part}
+        PROPERTIES SKIP_RETURN_CODE 77)
+endforeach()
+
 # Deliberately not registered via add_test(): this exercises the full
 # 17-generator system over 10,000+ iterations (~10s), which would make the
 # default `ctest` run an order of magnitude slower. Build normally (so it
@@ -228,6 +271,7 @@ add_test(NAME CppMasterConsoleTests COMMAND CppMasterConsoleTests)
 # ./build/Debug/CppMasterConsoleStressTests.exe
 add_executable(CppMasterConsoleStressTests
     tests/TestRunner.h
+    tests/CrashReporting.h
     tests/StressTests/main.cpp
     tests/StressTests/GenerationStressTests.cpp
 )

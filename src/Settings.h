@@ -13,4 +13,6 @@ struct Settings {
     // retake ask different ones, so this stays well below the pool size —
     // raise it for longer sessions, at the cost of that variety.
     int topicQuizQuestionCount = 15;
+    // Questions per day that keep the day streak alive.
+    int dailyGoalQuestionCount = 20;
 };

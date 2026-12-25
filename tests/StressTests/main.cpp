@@ -2,9 +2,11 @@
 #include <exception>
 #include <filesystem>
 
+#include "CrashReporting.h"
 #include "TestRunner.h"
 
 int main() {
+    reportCrashesToStderr();
     try {
         std::filesystem::create_directories("tests/test_data");
         return TestRunner::instance().runAll();

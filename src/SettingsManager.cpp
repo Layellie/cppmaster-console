@@ -45,6 +45,7 @@ SettingsLoadResult SettingsManager::load(
     bool audioAlert = settings.audioAlertEnabled;
     int quickTestCount = settings.quickTestQuestionCount;
     int topicQuizCount = settings.topicQuizQuestionCount;
+    int dailyGoal = settings.dailyGoalQuestionCount;
     bool corrupted = false;
 
     struct BoolFieldBinding {
@@ -64,10 +65,11 @@ SettingsLoadResult SettingsManager::load(
         {"color_enabled", &colorEnabled},
         {"audio_alert", &audioAlert},
     }};
-    const std::array<IntFieldBinding, 3> intFields = {{
+    const std::array<IntFieldBinding, 4> intFields = {{
         {"daily_cap", &dailyCap},
         {"quick_test_count", &quickTestCount},
         {"topic_quiz_count", &topicQuizCount},
+        {"daily_goal", &dailyGoal},
     }};
 
     std::string line;
@@ -130,6 +132,7 @@ SettingsLoadResult SettingsManager::load(
     settings.audioAlertEnabled = audioAlert;
     settings.quickTestQuestionCount = quickTestCount;
     settings.topicQuizQuestionCount = topicQuizCount;
+    settings.dailyGoalQuestionCount = dailyGoal;
     return SettingsLoadResult{settings, false};
 }
 
@@ -144,5 +147,6 @@ bool SettingsManager::save(const Settings& settings, const std::string& filePath
     buffer << "audio_alert " << (settings.audioAlertEnabled ? 1 : 0) << '\n';
     buffer << "quick_test_count " << settings.quickTestQuestionCount << '\n';
     buffer << "topic_quiz_count " << settings.topicQuizQuestionCount << '\n';
+    buffer << "daily_goal " << settings.dailyGoalQuestionCount << '\n';
     return atomicWriteTextFile(filePath, buffer.str());
 }

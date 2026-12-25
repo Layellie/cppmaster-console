@@ -24,6 +24,8 @@ struct MenuLayout {
 [[nodiscard]] std::string legendEntry(
     const ConsoleUI& ui, TopicStatus status, const std::string& label);
 [[nodiscard]] TextColor colorForSuccessPercent(int percent);
+// A bar of `width` columns, filled in proportion to `percent` (0-100).
+[[nodiscard]] std::string progressBar(int percent, std::size_t width);
 [[nodiscard]] std::string settingState(
     const ConsoleUI& ui, const std::string& value, TextColor valueColor);
 [[nodiscard]] std::string toggleState(

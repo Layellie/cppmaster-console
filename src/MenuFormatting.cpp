@@ -3,6 +3,8 @@
 #include <algorithm>
 #include <utility>
 
+#include "ActivityTracker.h"
+#include "Calendar.h"
 #include "TextLayout.h"
 
 char statusMarker(TopicStatus status) {
@@ -57,6 +59,16 @@ TextColor colorForSuccessPercent(int percent) {
         return TextColor::Yellow;
     }
     return TextColor::Red;
+}
+
+std::string progressBar(int percent, std::size_t width) {
+    const auto clamped = static_cast<std::size_t>(std::clamp(percent, 0, 100));
+    const std::size_t filled = ((clamped * width) + 50) / 100;
+    std::string bar;
+    for (std::size_t column = 0; column < width; ++column) {
+        bar += column < filled ? "█" : "░";
+    }
+    return bar;
 }
 
 // The "(şu an: X)" suffix in the settings menu. The label recedes and the
@@ -137,6 +149,64 @@ MenuLayout layOutMenuColumns(
     return layout;
 }
 
+namespace {
+
+constexpr std::size_t kBarWidth = 20;
+
+std::string successBarText(const ConsoleUI& ui, const TopicStats& stats) {
+    if (stats.answered == 0) {
+        return ui.colorize(progressBar(0, kBarWidth) + "    -", TextColor::Dim);
+    }
+    const int percent = percentOf(stats.correct, stats.answered);
+    std::string percentText = "%" + std::to_string(percent);
+    percentText.insert(0, 5 - percentText.size(), ' ');
+    return ui.colorize(progressBar(percent, kBarWidth) + percentText, colorForSuccessPercent(percent)) +
+           ui.colorize(" (" + std::to_string(stats.answered) + " cevap)", TextColor::Dim);
+}
+
+// One row per section, then the rows of whichever section the learner picks.
+void showSuccessChart(const AppContext& context) {
+    context.ui.printLine(context.ui.colorize("Bölüm bazında başarı", TextColor::Cyan));
+    for (int sectionId = 1; sectionId <= context.lessons.sectionCount(); ++sectionId) {
+        TopicStats total;
+        for (const Lesson& lesson : context.lessons.lessonsViewInSection(sectionId)) {
+            const TopicStats stats = context.activity.statsFor(lesson.id);
+            total.answered += stats.answered;
+            total.correct += stats.correct;
+        }
+        std::string number = std::to_string(sectionId);
+        number.insert(0, 2 - std::min<std::size_t>(2, number.size()), ' ');
+        context.ui.printLine(
+            context.ui.colorize(number + ".", TextColor::Green) + " " +
+            successBarText(context.ui, total) + " " + context.lessons.sectionTitle(sectionId));
+    }
+
+    while (true) {
+        context.ui.printLine("");
+        context.ui.printLine(
+            "Konu konu görmek için bölüm numarası gir " +
+            context.ui.colorize("(0 = geri dön)", TextColor::Dim) + ":");
+        const int sectionId = context.ui.readMenuChoice(0, context.lessons.sectionCount());
+        if (context.ui.isInputClosed() || sectionId == 0) {
+            return;
+        }
+        context.ui.printLine("");
+        for (const Lesson& lesson : context.lessons.lessonsViewInSection(sectionId)) {
+            // Locked topics stay out of sight here as they do in the list.
+            if (!isTopicReachable(context, lesson.id)) {
+                context.ui.printLine(
+                    context.ui.colorize("(Kalan konular henüz kilitli.)", TextColor::Dim));
+                break;
+            }
+            context.ui.printLine(
+                successBarText(context.ui, context.activity.statsFor(lesson.id)) + " " +
+                std::to_string(lesson.id) + ". " + lesson.title);
+        }
+    }
+}
+
+}  // namespace
+
 void showStatisticsScreen(const AppContext& context) {
     context.ui.printLine("");
     context.ui.printHeader("İSTATİSTİKLERİM");
@@ -205,6 +275,19 @@ void showStatisticsScreen(const AppContext& context) {
         "Kayıtlı yanlış sayısı: " +
         context.ui.colorize(
             std::to_string(mistakeCount), mistakeCount == 0 ? TextColor::Green : TextColor::Red));
+
+    const int today = currentLocalDay();
+    context.ui.printLine(
+        "Bugün tekrar zamanı gelen: " +
+        context.ui.colorize(
+            std::to_string(context.mistakes.dueMistakes(today).size()), TextColor::Yellow));
+    context.ui.printLine(
+        "Günlük hedef serisi: " +
+        context.ui.colorize(
+            std::to_string(context.activity.goalStreak(today)) + " gün", TextColor::Yellow) +
+        " (en uzun: " + std::to_string(context.activity.longestGoalStreak()) + " gün)");
+    context.ui.printLine("");
+    showSuccessChart(context);
     context.ui.printLine("");
 }
 

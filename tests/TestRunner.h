@@ -38,6 +38,9 @@ public:
                            << " check(s) failed)\n";
                 ++failedTests;
             }
+            // Flushed per test so that a crash points at the test after the
+            // last one listed instead of losing the whole log.
+            std::cout << std::flush;
         }
         const std::size_t passedTests = tests_.size() - static_cast<std::size_t>(failedTests);
         std::cout << '\n' << passedTests << "/" << tests_.size() << " test(s) passed.\n";

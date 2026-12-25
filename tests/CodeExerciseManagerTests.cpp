@@ -4,16 +4,16 @@
 
 #include "TestRunner.h"
 
-TEST_CASE(CodeExerciseManager_HasExactlyTwentyFiveExercises) {
+TEST_CASE(CodeExerciseManager_HasExactlyFiftyExercises) {
     CodeExerciseManager manager;
-    CHECK(manager.allExercises().size() == 25);
+    CHECK(manager.allExercises().size() == 50);
 }
 
 TEST_CASE(CodeExerciseManager_TierCountsMatchBrief) {
     CodeExerciseManager manager;
-    CHECK(manager.exercisesForTier("Başlangıç").size() == 7);
-    CHECK(manager.exercisesForTier("Orta").size() == 9);
-    CHECK(manager.exercisesForTier("İleri").size() == 9);
+    CHECK(manager.exercisesForTier("Başlangıç").size() == 15);
+    CHECK(manager.exercisesForTier("Orta").size() == 18);
+    CHECK(manager.exercisesForTier("İleri").size() == 17);
 }
 
 TEST_CASE(CodeExerciseManager_AllIdsAreUnique) {
@@ -30,10 +30,10 @@ TEST_CASE(CodeExerciseManager_AllIdsAreUnique) {
 
 TEST_CASE(CodeExerciseManager_FindByIdResolvesEveryExercise) {
     CodeExerciseManager manager;
-    for (int id = 1; id <= 25; ++id) {
+    for (int id = 1; id <= 50; ++id) {
         CHECK(manager.findById(id).has_value());
     }
-    CHECK(!manager.findById(26).has_value());
+    CHECK(!manager.findById(51).has_value());
     CHECK(!manager.findById(0).has_value());
 }
 
@@ -50,5 +50,6 @@ TEST_CASE(CodeExerciseManager_EveryExerciseHasCompleteContent) {
         CHECK(!exercise.sampleSolution.empty());
         CHECK(!exercise.alternativeSolutionNote.empty());
         CHECK(exercise.baseXp > 0);
+        CHECK(!exercise.tests.empty());
     }
 }
