@@ -19,7 +19,7 @@ void appendSection6Questions(std::vector<Question>& questions) {
         .prompt = "auto f = [](int a, int b) { return a + b; };\nf(3, 4) çağrısı ne döndürür?",
         .options = {"7", "34", "\"34\"", "Derleme hatası"},
         .acceptedAnswers = {"a"},
-        .explanation = "3 + 4 = 7.",
+        .explanation = "Lambda, verilen iki argümanın toplamını döndürür: 3 + 4 = 7.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -145,7 +145,7 @@ void appendSection6Questions(std::vector<Question>& questions) {
         .type = QuestionType::FillBlank, .difficulty = Difficulty::Easy,
         .prompt = "int x = 3;\nauto f = [x]() { return x * x; };\nstd::cout << f();\nEkran çıktısı _____ olur.",
         .acceptedAnswers = {"9"},
-        .explanation = "3 * 3 = 9.",
+        .explanation = "x değerle yakalanır; lambda içinde 3 * 3 = 9 hesaplanır.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -1069,7 +1069,9 @@ void appendSection6Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "nullptr, C++11 ile gelen tip-güvenli bir null pointer sabitidir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "NULL veya 0'dan farklı olarak nullptr'ın kendi türü (std::nullptr_t) vardır; tam "
+            "sayı sanılıp yanlış aşırı yük seçilmez.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -1312,7 +1314,9 @@ void appendSection6Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "ptr++ ifadesi, pointer'ı gösterdiği türün boyutu (sizeof) kadar ileri taşır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "int* için ++ adresi genellikle 4 byte, double* için 8 byte ilerletir; böylece "
+            "pointer sıradaki elemanı gösterir.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -1320,7 +1324,8 @@ void appendSection6Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "Bir pointer, bir dizi üzerinde döngüyle (for/while) elemanları tek tek dolaşmak için kullanılabilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "for (int* p = dizi; p != dizi + n; ++p) döngüsü elemanları *p ile tek tek okur.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -1336,7 +1341,9 @@ void appendSection6Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "Dizinin son elemanından sonraki adresi (dizi + n) dereference etmek (* ile okumak) tanımsız davranıştır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "dizi + n adresi yalnızca karşılaştırma için kullanılabilir; orada dizinin bir "
+            "elemanı yoktur.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -1539,7 +1546,9 @@ void appendSection6Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "new operatörü, bellekte çalışma zamanında (heap üzerinde) dinamik olarak yer ayırır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "new ile ayrılan bellek kapsam bitince kendiliğinden silinmez; delete çağrılana "
+            "kadar yaşar.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -1555,7 +1564,8 @@ void appendSection6Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "new int(5) ifadesi, ayrılan int'i 5 değeriyle ilklendirir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Parantezsiz new int yazılsaydı değer belirsiz olurdu; new int(5) onu 5 ile başlatır.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -1571,7 +1581,8 @@ void appendSection6Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "new, ayrılan yerin adresini bir pointer olarak döndürür.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Sonuç T* türündedir; bu adres saklanmazsa bellek bir daha serbest bırakılamaz.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -1782,7 +1793,7 @@ void appendSection6Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "delete operatörü, new ile ayrılmış belleği serbest bırakır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "delete önce nesnenin destructor'ını çalıştırır, sonra belleği geri verir.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -1798,7 +1809,9 @@ void appendSection6Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "Aynı pointer'ı iki kez delete etmek (double delete) tanımsız davranıştır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "İkinci delete artık sahip olunmayan belleğe dokunur; program çökebilir veya bellek "
+            "yönetimi bozulabilir.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -1814,7 +1827,8 @@ void appendSection6Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "Her new çağrısının karşılığında tam olarak bir delete çağrısı olmalıdır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Eksik delete bellek sızıntısına, fazla delete ise double delete hatasına yol açar.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -1822,7 +1836,9 @@ void appendSection6Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "delete p; çağrıldıktan sonra p'yi nullptr yapmak, yanlışlıkla tekrar kullanmayı önlemek için iyi bir alışkanlıktır (ama zorunlu değildir).",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "delete nullptr zararsızdır ve nullptr denetimi yapılabilir; eski adresi tutan "
+            "pointer ise geçerli gibi görünür.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -1990,7 +2006,7 @@ void appendSection6Questions(std::vector<Question>& questions) {
         .prompt = "int* dizi = new int[3];\ndizi[0] = 10;\ndizi[1] = 20;\ndizi[2] = 30;\nstd::cout << dizi[1];\ndelete[] dizi;\nYukarıdaki kodun ekran çıktısı nedir?",
         .options = {"20", "10", "30", "Derleme hatası"},
         .acceptedAnswers = {"a"},
-        .explanation = "dizi[1] = 20.",
+        .explanation = "İndeksler 0'dan başlar; dizi[1] ikinci eleman, yani 20'dir.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -2025,7 +2041,9 @@ void appendSection6Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "new[] operatörü, çalışma zamanında boyutu belirlenen bir dizi ayırır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Sıradan dizilerde boyut derleme zamanında belli olmalıdır; new[] çalışırken "
+            "belirlenen boyutu kabul eder.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -2041,7 +2059,9 @@ void appendSection6Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "new[] ile ayrılan bir dizinin boyutu, çalışma zamanında bir değişkenden okunabilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "int n; cin >> n; new int[n] yazılabilir; std::vector aynı işi temizliği de "
+            "üstlenerek yapar.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -2049,7 +2069,8 @@ void appendSection6Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "Dinamik dizinin elemanlarına, sıradan dizilerde olduğu gibi [] operatörüyle erişilebilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "dizi[i], *(dizi + i) demektir ve pointer'ın new[] ile gelmesi bunu değiştirmez.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -2057,7 +2078,9 @@ void appendSection6Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "new[] ile ayrılan bir dizi delete[] edilmezse bellek sızıntısı oluşur.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Pointer kapsamdan çıksa bile gösterdiği bellek ayrılmış kalır; new[] için delete "
+            "değil delete[] gerekir.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -2268,7 +2291,8 @@ void appendSection6Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "Bir referans, var olan bir değişkene ikinci bir isim (takma ad) tanımlamanın yoludur.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Referans ayrı bir kopya tutmaz; ona yapılan her değişiklik asıl değişkende görünür.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -2284,7 +2308,9 @@ void appendSection6Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "int& r; (ilklendirmeden) tanımlamak derleme hatasıdır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Referans boş kalamaz ve sonradan başka değişkene bağlanamaz; bu yüzden tanımlandığı "
+            "anda bağlanmalıdır.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -2308,7 +2334,7 @@ void appendSection6Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "Bir referans, bağlı olduğu değişkenle aynı bellek adresini paylaşır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "&r ile &x aynı adresi verir; referans asıl değişkenin diğer adıdır.",
         .baseXp = 20,
     });
     questions.push_back(Question{

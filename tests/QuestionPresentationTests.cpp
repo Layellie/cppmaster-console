@@ -76,7 +76,7 @@ TEST_CASE(QuestionPresentation_LeavesOtherQuestionsAlone) {
 TEST_CASE(QuestionPresentation_WholeBankKeepsItsCorrectAnswers) {
     std::mt19937_64 engine(5);
     const QuestionManager manager;
-    for (int topicId = 1; topicId <= 100; ++topicId) {
+    for (int topicId = 1; topicId <= 120; ++topicId) {
         for (const Question& question : manager.questionViewForTopic(topicId)) {
             if (question.type != QuestionType::MultipleChoice &&
                 question.type != QuestionType::Scenario) {

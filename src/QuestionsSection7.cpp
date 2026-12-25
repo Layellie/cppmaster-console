@@ -81,7 +81,8 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "struct üyeleri varsayılan olarak public'tir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "struct ile class arasındaki dil farkı budur: class'ta varsayılan erişim private'tır.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -97,7 +98,9 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "struct içinde private veya protected anahtar kelimeleri açıkça kullanılabilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "struct da bir sınıftır; public, protected ve private bölümlerinin hepsini "
+            "içerebilir.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -113,7 +116,9 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "struct Ornek { int x; }; Ornek o; o.x = 5; şeklindeki bir kod, x public olduğu için sorunsuz derlenir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "struct üyeleri varsayılan olarak dışarıya açıktır; aynı kod class ile yazılsaydı "
+            "derlenmezdi.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -121,7 +126,9 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "Bir struct, class gibi birden fazla constructor'a (overload edilmiş) sahip olabilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Kurucular parametrelerine göre ayırt edilir; struct bu konuda class ile aynı "
+            "kurallara uyar.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -324,7 +331,9 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "Bir enum'un ilk değeri varsayılan olarak 0'dır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Aksi belirtilmedikçe numaralama 0'dan başlar; enum Gun { Pzt = 1 }; ile "
+            "değiştirilebilir.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -340,7 +349,8 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "İki farklı enum'da aynı isimli bir değer tanımlamak, aynı kapsamda isim çakışmasına yol açabilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Klasik enum değerleri çevreleyen kapsama yayılır; enum class bu çakışmayı önler.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -348,7 +358,7 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "Bir enum'daki değerlere özel bir sayı atanmazsa, her biri bir öncekinden 1 fazla olur.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "{ A = 5, B } tanımında B kendiliğinden 6 olur.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -356,7 +366,7 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "enum Renk { Kirmizi, Yesil, Mavi }; tanımında Yesil'in değeri 1'dir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "Kirmizi 0, Yesil 1, Mavi 2 değerini alır.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -380,7 +390,7 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::FillBlank, .difficulty = Difficulty::Easy,
         .prompt = "enum Renk { Kirmizi, Yesil, Mavi };\nRenk r = Mavi;\nstd::cout << r;\nEkran çıktısı _____ olur.",
         .acceptedAnswers = {"2"},
-        .explanation = "Mavi=2.",
+        .explanation = "Değerler 0'dan başlar: Kirmizi 0, Yesil 1, Mavi 2.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -436,7 +446,7 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::PredictOutput, .difficulty = Difficulty::Medium,
         .prompt = "enum Renk { Kirmizi, Yesil, Mavi };\nint main() {\n    Renk r = Kirmizi;\n    std::cout << r;\n    return 0;\n}\nYukarıdaki kodun ekran çıktısı nedir?",
         .acceptedAnswers = {"0"},
-        .explanation = "Kirmizi=0.",
+        .explanation = "İlk enum değeri, başka bir sayı verilmediyse 0'dır.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -567,7 +577,9 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "enum class değerlerine her zaman EnumAdi:: öneki ile erişilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Değerler enum'un kendi kapsamında kaldığından Renk::Mavi yazılır; bu, isim "
+            "çakışmasını önler.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -583,7 +595,7 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "enum class, C++11 ile gelmiştir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "C++11 öncesinde yalnızca kapsamsız enum vardı.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -599,7 +611,9 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "enum class bir değeri int'e dönüştürmek için static_cast<int> kullanılması gerekir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "enum class kendiliğinden int'e dönüşmez; böylece farklı türlerin yanlışlıkla "
+            "karşılaştırılması engellenir.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -607,7 +621,7 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "enum class, enum'ın isim çakışması problemini çözer.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "Renk::Acik ile Durum::Acik aynı programda sorunsuz kullanılabilir.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -623,7 +637,7 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::FillBlank, .difficulty = Difficulty::Easy,
         .prompt = "enum class Renk { Kirmizi, Yesil, Mavi };\nRenk r = Renk::Mavi;\nstd::cout << static_cast<int>(r);\nEkran çıktısı _____ olur.",
         .acceptedAnswers = {"2"},
-        .explanation = "Mavi=2.",
+        .explanation = "Numaralama 0'dan başlar, Mavi 2 olur; static_cast<int> bu sayıyı verir.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -679,7 +693,7 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::PredictOutput, .difficulty = Difficulty::Medium,
         .prompt = "enum class Renk { Kirmizi, Yesil, Mavi };\nint main() {\n    Renk r = Renk::Kirmizi;\n    std::cout << static_cast<int>(r);\n    return 0;\n}\nYukarıdaki kodun ekran çıktısı nedir?",
         .acceptedAnswers = {"0"},
-        .explanation = "Kirmizi=0.",
+        .explanation = "enum class'ta da ilk değer 0'dır; yazdırmak için static_cast<int> gerekir.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -810,7 +824,7 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "class üyeleri varsayılan olarak private'tir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "Dışarıya açılacak üyeler public: bölümüne yazılmalıdır.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -826,7 +840,8 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "Aynı sınıftan birden fazla bağımsız nesne oluşturulabilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Her nesnenin kendi üye değişkenleri vardır; birini değiştirmek diğerini etkilemez.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -850,7 +865,9 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "Bir nesne başka bir nesneye (aynı türden) atandığında (p2 = p1;), üyeler tek tek kopyalanır ve iki nesne birbirinden bağımsız hale gelir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Üretilen atama üye üye kopyalar. Üyelerden biri ham pointer ise yalnızca adres "
+            "kopyalanır, buna dikkat edilmelidir.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -1053,7 +1070,7 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "Bir constructor'ın adı, sınıfın adıyla aynı olmalıdır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "Derleyici constructor'ı bu isimden tanır; dönüş türü de yazılmaz.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -1069,7 +1086,7 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "Bir sınıfta birden fazla constructor (overload edilmiş) tanımlanabilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "Hangisinin çalışacağını, nesne oluşturulurken verilen argümanlar belirler.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -1085,7 +1102,7 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "Varsayılan parametre değerine sahip bir constructor (örneğin Sayac(int x = 0)), hem parametresiz hem de parametreli çağrılabilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "Sayac a; yazıldığında x 0, Sayac b(5); yazıldığında 5 olur.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -1296,7 +1313,7 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "Bir destructor'ın adı, sınıf adının başına ~ konularak yazılır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "Destructor'ın dönüş türü ve parametresi yoktur: ~Sinif().",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -1312,7 +1329,9 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "Bir sınıfın sadece bir destructor'ı olabilir; overload edilemez.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Destructor parametre almaz; bu yüzden birbirinden ayırt edilebilecek ikinci bir "
+            "sürümü olamaz.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -1320,7 +1339,8 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "Stack üzerinde oluşturulan bir nesnenin destructor'ı, nesne kapsamdan çıktığında otomatik çağrılır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Bu davranış RAII'nin temelidir: kaynaklar kapsam bitince kendiliğinden bırakılır.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -1336,7 +1356,8 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "Aynı kapsamda art arda tanımlanan yerel nesneler, tanımlanma sırasının TERSİNE (son tanımlanan ilk yok edilir) yok edilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Sonradan kurulan nesne öncekilere bağlı olabilir; ters sıra bu bağımlılığı korur.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -1539,7 +1560,7 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "private bir üyeye sadece sınıfın kendi metotları içinden erişilebilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "friend olarak bildirilen fonksiyon ve sınıflar bu kuralın istisnasıdır.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -1555,7 +1576,7 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "private bir üyeye sınıf dışından (örneğin main() içinden) doğrudan erişmek derleme hatasıdır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "Denetimi derleyici yapar; program hiç çalışmadan hata verir.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -1579,7 +1600,9 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "Getter ve setter metotları genellikle public olarak tanımlanır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "private veriye dışarıdan erişim sağlamak için var olduklarından dışarıdan "
+            "çağrılabilmeleri gerekir.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -1782,7 +1805,8 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "Bir getter, private bir üyenin değerini okuyup döndüren bir metottur.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Getter genellikle const yazılır, çünkü nesneyi değiştirmez: int getX() const.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -1798,7 +1822,7 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "Getter ve setter metotları genellikle public olarak tanımlanır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "private olsalardı sınıf dışından çağrılamaz ve işlevlerini yitirirlerdi.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -1814,7 +1838,9 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "Getter ve setter kullanmak, private bir üyeye kontrollü erişim sağlar.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Setter geçersiz değeri reddedebilir; getter veriyi değiştirmeye izin vermeden "
+            "gösterir.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -1822,7 +1848,9 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "Bir setter'da if kontrolü olmadan doğrudan atama yapmak, üyeyi public yapmaktan işlevsel olarak farksızdır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Setter'ın değeri, geçersiz veriyi engelleyen denetimden gelir; denetim yoksa her "
+            "değer yine yazılabilir.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -2025,7 +2053,8 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "Kalıtımda bir sınıf, başka bir sınıfın üyelerini devralabilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "class Kedi : public Hayvan yazıldığında Kedi, Hayvan'ın üyelerini de içerir.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -2041,7 +2070,8 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "Taban sınıfın public metotları, türetilmiş sınıfın nesneleri üzerinden de çağrılabilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "public kalıtımda taban sınıfın public arayüzü türetilmiş sınıfta da public kalır.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -2057,7 +2087,8 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "Bir nesne yok edilirken, önce türetilmiş sınıfın destructor'ı, sonra taban sınıfın destructor'ı çalışır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Yok etme sırası kurulma sırasının tersidir: önce taban kurulur, en son o yok edilir.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -2268,7 +2299,9 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "protected üyeler, türetilmiş sınıfların kendi metotları içinden erişilebilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "protected, private'tan farklı olarak alt sınıflara açıktır; sınıf dışındaki koda "
+            "ise kapalıdır.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -2284,7 +2317,9 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "protected, private ile public arasında bir erişim seviyesidir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "private yalnızca sınıfın kendisine, protected ayrıca alt sınıflara, public ise "
+            "herkese açıktır.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -2300,7 +2335,8 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "Bir taban sınıfın protected üyesi, o taban sınıfın kendi metotlarından da erişilebilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Bir sınıf kendi üyelerinin tamamına, erişim belirtecinden bağımsız olarak erişir.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -2308,7 +2344,9 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "protected konusu, kalıtım (inheritance) konusundan önce anlamlı bir şekilde öğretilemez çünkü asıl faydası türetilmiş sınıflarla ortaya çıkar.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Türetilmiş sınıf yoksa protected ile private aynı davranır; fark kalıtımla ortaya "
+            "çıkar.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -2356,7 +2394,7 @@ void appendSection7Questions(std::vector<Question>& questions) {
         .type = QuestionType::FillBlank, .difficulty = Difficulty::Medium,
         .prompt = "class A {\nprotected:\n    int x = 2;\n};\nclass B : public A {\npublic:\n    int getir() { return x * 3; }\n};\nB b;\nstd::cout << b.getir();\nEkran çıktısı _____ olur.",
         .acceptedAnswers = {"6"},
-        .explanation = "2 * 3 = 6.",
+        .explanation = "x protected olduğu için B içinden erişilebilir: 2 * 3 = 6.",
         .baseXp = 20,
     });
     questions.push_back(Question{

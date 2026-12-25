@@ -59,7 +59,7 @@ TEST_CASE(ExamContent_TwoSittingsAskDifferentQuestions) {
 
 TEST_CASE(ExamContent_FinalExamPicksOneHundredDistinctTopics) {
     std::vector<int> allTopics;
-    for (int topicId = 1; topicId <= 100; ++topicId) {
+    for (int topicId = 1; topicId <= 120; ++topicId) {
         allTopics.push_back(topicId);
     }
     std::mt19937_64 engine(3);

@@ -13,6 +13,8 @@ void appendSection7Questions(std::vector<Question>& questions);
 void appendSection8Questions(std::vector<Question>& questions);
 void appendSection9Questions(std::vector<Question>& questions);
 void appendSection10Questions(std::vector<Question>& questions);
+void appendSection11Questions(std::vector<Question>& questions);
+void appendSection12Questions(std::vector<Question>& questions);
 
 // Scenario and Matching questions, which the other section files don't use.
 // They live apart from the per-section files because they deliberately span

@@ -505,7 +505,7 @@ void appendSection5Questions(std::vector<Question>& questions) {
         .prompt = "int kareAl(int sayi) { return sayi * sayi; } kareAl(3) çağrısı ne döner?",
         .options = {"3", "6", "9", "Hata"},
         .acceptedAnswers = {"c"},
-        .explanation = "3 * 3 = 9.",
+        .explanation = "Parametre sayi 3 olur ve kendisiyle çarpılır: 3 * 3 = 9.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -922,7 +922,7 @@ void appendSection5Questions(std::vector<Question>& questions) {
         .type = QuestionType::PredictOutput, .difficulty = Difficulty::Medium,
         .prompt = "int topla(int a, int b);\nint main() {\n    std::cout << topla(3, 4);\n    return 0;\n}\nint topla(int a, int b) {\n    return a + b;\n}\nYukarıdaki kodun ekran çıktısı nedir?",
         .acceptedAnswers = {"7"},
-        .explanation = "3 + 4 = 7.",
+        .explanation = "Bildirim main'den önce olduğu için çağrı geçerlidir; 3 + 4 = 7.",
         .baseXp = 20,
     });
     questions.push_back(Question{

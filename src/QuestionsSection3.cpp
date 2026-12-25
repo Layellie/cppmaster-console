@@ -2348,7 +2348,7 @@ void appendSection3Questions(std::vector<Question>& questions) {
         .type = QuestionType::FillBlank, .difficulty = Difficulty::Medium,
         .prompt = "3! değeri _____ 'tür (sayı olarak yazın).",
         .acceptedAnswers = {"6"},
-        .explanation = "1*2*3 = 6.",
+        .explanation = "Faktöriyel, 1'den sayıya kadar olan çarpımdır: 1 * 2 * 3 = 6.",
         .baseXp = 20,
     });
     questions.push_back(Question{

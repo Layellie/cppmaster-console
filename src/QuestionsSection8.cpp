@@ -81,7 +81,8 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "virtual bir fonksiyon, türetilmiş sınıflarda override edilebilir ve çalışma zamanında doğru versiyon çağrılır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "virtual olmasaydı pointer'ın türüne bakılır ve taban sınıfın sürümü çağrılırdı.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -97,7 +98,9 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "Dinamik gönderim (dynamic dispatch), hangi fonksiyon versiyonunun çalışacağına çalışma zamanında karar verilmesidir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Karar genellikle nesnenin içindeki sanal tablo (vtable) işaretçisi üzerinden "
+            "verilir.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -113,7 +116,8 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "Bir referans üzerinden virtual fonksiyon çağırmak da, pointer'da olduğu gibi dinamik gönderim sağlar.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Nesneyi değerle geçirmek ise slicing'e yol açar ve bu davranışı kaybettirir.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -121,7 +125,8 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "Çok seviyeli kalıtımda (A->B->C), virtual bir fonksiyon çağrıldığında her zaman EN ÇOK türetilmiş (en alttaki) override çalışır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Çağrı, nesnenin gerçek türünden başlayarak bulunan en son override'a gider.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -324,7 +329,9 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "override, bir metodun taban sınıftaki bir virtual fonksiyonu gerçekten override ettiğini doğrular.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "İmza eşleşmezse derleyici hata verir; override yazılmazsa yanlışlıkla ayrı bir "
+            "fonksiyon oluşabilir.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -340,7 +347,9 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "override ile işaretlenen bir metodun imzası taban sınıftaki hiçbir virtual fonksiyonla eşleşmiyorsa derleme hatası oluşur.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Parametre türündeki veya const'taki küçük bir fark bile eşleşmeyi bozar ve hatayı "
+            "görünür kılar.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -356,7 +365,9 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "override, bir metodun const niteliğinin de taban sınıftaki virtual fonksiyonla eşleşmesini gerektirir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "const, üye fonksiyonun imzasının parçasıdır; void f() ile void f() const farklı "
+            "fonksiyonlardır.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -567,7 +578,9 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "En az bir saf sanal fonksiyon içeren bir sınıfa soyut sınıf denir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Soyut sınıftan nesne oluşturulamaz; yalnızca pointer veya referans olarak "
+            "kullanılabilir.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -583,7 +596,8 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "Bir türetilmiş sınıf, taban sınıfın tüm saf sanal fonksiyonlarını override etmezse, o da soyut kalır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Eksik kalan her saf sanal fonksiyon miras alınır ve nesne oluşturmayı engeller.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -607,7 +621,9 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "Bir sınıf hiyerarşisinde soyutluk, birden fazla seviyede (çok seviyeli kalıtımda) yayılabilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Zincirdeki bir sınıf bütün saf sanal fonksiyonları tamamlayana kadar aradaki "
+            "sınıflar soyut kalır.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -810,7 +826,9 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "Polimorfizm, aynı taban sınıf pointer'ı üzerinden farklı türetilmiş nesnelerin kendi versiyonlarını çalıştırmasıdır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Çağıran kod türü bilmek zorunda değildir; hangi sürümün çalışacağını nesnenin "
+            "kendisi belirler.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -826,7 +844,9 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "Bir taban sınıf pointer dizisi, farklı türetilmiş sınıflardan nesneleri aynı anda tutabilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Hayvan* dizisinde Kedi ve Kopek adresleri birlikte durabilir; nesneler değerle "
+            "saklansaydı slicing olurdu.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -834,7 +854,7 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "Polimorfizm sayesinde, her türetilmiş sınıf için ayrı ayrı kod yazmak yerine tek bir döngü kullanılabilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "Yeni bir türetilmiş sınıf eklendiğinde döngüyü değiştirmek gerekmez.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -850,7 +870,9 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "Polimorfik davranış, çalışma zamanında nesnenin gerçek türüne göre belirlenir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Pointer'ın türü yalnızca neyin çağrılabileceğini, nesnenin türü ise hangisinin "
+            "çalışacağını belirler.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -1053,7 +1075,7 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "this, geçerli nesnenin adresini tutan bir pointer'dır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "Metot hangi nesne üzerinden çağrıldıysa this onun adresidir.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -1069,7 +1091,7 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "this->uye ile uye, bir üye fonksiyon içinde aynı şeyi ifade eder.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "Üyenin adı bir parametreyle çakışırsa this-> yazmak zorunlu hâle gelir.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -1077,7 +1099,7 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "*this ifadesi, geçerli nesnenin kendisini (dereference edilmiş) ifade eder.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "this adrestir, * ile o adresteki nesneye ulaşılır.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -1085,7 +1107,7 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "Bir metot *this'i referans olarak döndürürse, ardışık metot çağrıları (zincirleme) yapılabilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "s.artir(2).artir(3) çağrısında ikinci metot aynı nesne üzerinde çalışır.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -1173,7 +1195,7 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .type = QuestionType::PredictOutput, .difficulty = Difficulty::Hard,
         .prompt = "class Nokta {\npublic:\n    int x, y;\n    Nokta(int x, int y) {\n        this->x = x;\n        this->y = y;\n    }\n};\nint main() {\n    Nokta p(3, 4);\n    std::cout << p.x + p.y;\n    return 0;\n}\nYukarıdaki kodun ekran çıktısı nedir?",
         .acceptedAnswers = {"7"},
-        .explanation = "3 + 4 = 7.",
+        .explanation = "this-> parametreyle aynı adlı üyeyi ayırt eder; 3 + 4 = 7.",
         .baseXp = 30,
     });
     questions.push_back(Question{
@@ -1296,7 +1318,9 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "static bir üye, sınıfın TÜM nesneleri arasında paylaşılan tek bir kopyaya sahiptir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Bir nesne üzerinden yapılan değişiklik diğer nesnelerden de görülür; nesne sayacı "
+            "tipik bir örnektir.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -1312,7 +1336,7 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "static bir üyeye, sınıf adıyla (SinifAdi::uye) nesne oluşturmadan erişilebilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "static üye herhangi bir nesneye bağlı değildir, bu yüzden nesne gerekmez.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -1328,7 +1352,9 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "static bir üye fonksiyonu, başka bir static üyeye doğrudan erişebilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "static fonksiyonun this pointer'ı yoktur; static üyeler nesne gerektirmediği için "
+            "yine de erişilebilir.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -1539,7 +1565,9 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "Operatör aşırı yükleme, kullanıcı tanımlı türler için operatörlerin yeniden tanımlanmasıdır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Örneğin iki Nokta nesnesi + ile toplanabilir; temel türlerin operatörleri ise "
+            "değiştirilemez.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -1555,7 +1583,7 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "Bir operatör üye fonksiyon olarak overload edildiğinde, sol taraftaki işlenen örtük this'tir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "a + b ifadesi a.operator+(b) çağrısına dönüşür.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -1571,7 +1599,7 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "operator== genellikle bool döndürür ve iki nesnenin eşitliğini karşılaştırır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "bool dönmesi sonucun if gibi koşullarda doğrudan kullanılmasını sağlar.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -1595,7 +1623,7 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .type = QuestionType::FillBlank, .difficulty = Difficulty::Easy,
         .prompt = "class Nokta {\npublic:\n    int x;\n    Nokta(int xd) : x(xd) {}\n    Nokta operator+(const Nokta& d) const { return Nokta(x + d.x); }\n};\nNokta a(3), b(4);\nNokta c = a + b;\nstd::cout << c.x;\nEkran çıktısı _____ olur.",
         .acceptedAnswers = {"7"},
-        .explanation = "3 + 4 = 7.",
+        .explanation = "a + b, operator+ çağrısıdır ve x'leri toplar: 3 + 4 = 7.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -1729,7 +1757,7 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .prompt = "template<typename T>\nT topla(T a, T b) { return a + b; }\nstd::cout << topla(3, 4);\nEkrana ne yazdırılır?",
         .options = {"7", "34", "Derleme hatası", "0"},
         .acceptedAnswers = {"a"},
-        .explanation = "3 + 4 = 7.",
+        .explanation = "T, argümanlardan int olarak çıkarılır; 3 + 4 = 7.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -1782,7 +1810,8 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "Bir template fonksiyon, türden bağımsız (generic) bir fonksiyon tanımlamanın yoludur.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Aynı gövde int, double veya std::string için yeniden yazılmadan kullanılabilir.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -1798,7 +1827,9 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "Template'in gerçek türü, fonksiyon çağrıldığında argümanlardan derleme zamanında çıkarılabilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "topla(3, 4) çağrısında T int olur; istenirse topla<int>(3, 4) diye açıkça da "
+            "yazılabilir.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -1814,7 +1845,7 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "Aynı template fonksiyon aynı programda hem int hem double ile ayrı ayrı çağrılabilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "Derleyici her tür için ayrı bir fonksiyon üretir.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -2025,7 +2056,7 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "namespace, ilgili isimleri gruplandırıp isim çakışmalarını önler.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "A::yaz ile B::yaz aynı programda birlikte bulunabilir.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -2041,7 +2072,7 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "Bir namespace içindeki isme NamespaceAdi:: öneki ile erişilebilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "std::cout da bu kuralın örneğidir: std namespace'indeki cout.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -2049,7 +2080,9 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "using namespace ile bir namespace açıldıktan sonra, o namespace'teki isimlere önek olmadan erişilebilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Kısa yazım sağlar ama çakışma riskini geri getirir; header dosyalarında "
+            "kullanılmamalıdır.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -2065,7 +2098,9 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "Namespace'ler iç içe (nested) tanımlanabilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "A::B::f() biçiminde erişilir; C++17'den beri namespace A::B { } kısaltması da "
+            "vardır.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -2268,7 +2303,7 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "auto, bir değişkenin türünü ilklendirildiği ifadeden otomatik olarak çıkarır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "Bu yüzden auto x; yazılamaz; türü belirleyecek bir ilk değer gerekir.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -2284,7 +2319,7 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "auto x = 5; ifadesinde x'in türü int olarak çıkarılır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "5 bir int sabitidir; 5.0 yazılsaydı tür double olurdu.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -2308,7 +2343,9 @@ void appendSection8Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "Bir fonksiyonun dönüş türü de auto ile otomatik olarak çıkarılabilir (C++14 itibarıyla).",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Tür, return ifadesinden çıkarılır; birden çok return varsa hepsi aynı türü "
+            "vermelidir.",
         .baseXp = 20,
     });
     questions.push_back(Question{

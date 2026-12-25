@@ -81,7 +81,7 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "std::sort, varsayılan olarak artan (küçükten büyüğe) sıralar.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "Azalan sıra için üçüncü argüman olarak std::greater<>() verilir.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -97,7 +97,9 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "std::sort için <algorithm> başlığı gereklidir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Başlık eklenmezse bazı derleyicilerde dolaylı olarak çalışabilir ama buna "
+            "güvenilmemelidir.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -105,7 +107,7 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "std::sort, konteynerin sadece bir KISMINI (örneğin ilk N elemanını) sıralayacak şekilde de çağrılabilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "std::sort(v.begin(), v.begin() + n) yalnızca ilk n elemanı sıralar.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -113,7 +115,9 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "std::sort, üçüncü bir argüman olarak özel bir karşılaştırma fonksiyonu/lambda kabul edebilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Karşılaştırma, ilk argüman önce gelmeliyse true döndürmelidir; eşitlikte false "
+            "dönmesi şarttır.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -324,7 +328,7 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "std::reverse, bir aralığın elemanlarının sırasını yerinde (in-place) tersine çevirir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "Yeni bir konteyner oluşturulmaz; elemanlar kendi içinde yer değiştirir.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -340,7 +344,8 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "std::reverse'ün dönüş türü void'dir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Bu yüzden auto r = std::reverse(...); derlenmez; sonuç konteynerin kendisindedir.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -356,7 +361,7 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "std::reverse, bir konteynerin sadece bir KISMINI (örneğin ilk N elemanını) tersine çevirecek şekilde de çağrılabilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "std::reverse(v.begin(), v.begin() + n) yalnızca ilk n elemanı çevirir.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -388,7 +393,9 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .type = QuestionType::FillBlank, .difficulty = Difficulty::Easy,
         .prompt = "std::reverse'ün dönüş türü _____ dir (İngilizce kelime).",
         .acceptedAnswers = {"void"},
-        .explanation = "void döner.",
+        .explanation =
+            "reverse aralığı yerinde değiştirir ve yeni bir aralık üretmez; bu yüzden dönüş türü "
+            "void'dir.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -567,7 +574,7 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "std::find, bir değeri bir aralıkta arar ve bulursa bir iterator döndürür.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "Bulunan ilk eşleşmenin yerini verir; yoksa aralığın sonunu (end) döndürür.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -583,7 +590,7 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "std::find sonucunu end() ile karşılaştırmak, değerin bulunup bulunmadığını kontrol etmenin doğru yoludur.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "if (it != v.end()) koşulu sağlanmadan *it okunmamalıdır.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -599,7 +606,7 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "std::find'ın sonucunu kontrol etmeden dereference etmek tanımsız davranışa yol açabilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "Değer bulunamadıysa sonuç end()'dir ve end() bir elemanı göstermez.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -607,7 +614,7 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "std::find, elemanların sayısını değil, bir iterator döndürür.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "Eşleşme sayısı gerekiyorsa std::count kullanılır.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -810,7 +817,7 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "std::count, eşleşen elemanların SAYISINI döndürür.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "std::count(v.begin(), v.end(), 3), 3'ün kaç kez geçtiğini verir.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -826,7 +833,8 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "std::count'un dönüş türü bir tam sayıdır (iterator ya da bool değil).",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Tam türü iterator'ın difference_type'ıdır; genellikle işaretli bir tam sayıdır.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -842,7 +850,8 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "std::count, eşleşme sayısını bulmak için tüm aralığı gezer.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Bu yüzden maliyeti eleman sayısıyla doğru orantılıdır; ilk eşleşmede durmaz.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -1053,7 +1062,7 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "std::max(a, b), iki değerden büyük olanı doğrudan döndürür.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "Bir aralıktaki en büyük elemanı bulmak için ise std::max_element gerekir.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -1069,7 +1078,9 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "std::max_element'in sonucunu * ile dereference etmeden yazdırmaya çalışmak bir derleme hatasıdır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "max_element değer değil iterator döndürür; değere *std::max_element(...) ile "
+            "ulaşılır.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -1077,15 +1088,17 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "std::min_element, bir aralıktaki en küçük elemanı gösteren bir iterator döndürür.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "Değer için * gerekir; aralık boşsa sonuç end() olur ve okunmamalıdır.",
         .baseXp = 10,
     });
     questions.push_back(Question{
         .id = 2521, .topicId = 95,
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
-        .prompt = "std::max ve std::min, sadece iki argüman alabilir, üç ya da daha fazla değer karşılaştırmak için iç içe (nested) çağrılabilirler.",
+        .prompt = "std::max'a üç veya daha fazla değer std::max({a, b, c}) biçiminde verilebilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "C++11'den beri std::initializer_list alan bir sürümü vardır; iç içe std::max "
+            "çağrılarına gerek kalmaz.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -1234,7 +1247,7 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .prompt = "std::vector<int> v = {1, 2, 3};\nint toplam = std::accumulate(v.begin(), v.end(), 0);\nstd::cout << toplam;\nEkran çıktısı nedir?",
         .options = {"0", "3", "6", "Derleme hatası"},
         .acceptedAnswers = {"c"},
-        .explanation = "1+2+3=6.",
+        .explanation = "accumulate 0'dan başlayıp elemanları toplar: 1 + 2 + 3 = 6.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -1296,7 +1309,9 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "std::accumulate, bir aralığı başlangıç değerinden başlayarak toplar.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Başlangıç değeri üçüncü argümandır; sonucun türünü de o belirler (0 int, 0.0 "
+            "double).",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -1312,7 +1327,9 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "std::accumulate, <numeric> başlığını gerektirir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "sort ve find <algorithm> başlığında olsa da accumulate sayısal işlemler "
+            "başlığındadır.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -1328,7 +1345,9 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "std::accumulate, dördüncü bir argüman olarak özel bir ikili işlem (örneğin çarpma) kabul edebilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Çarpım için başlangıç değeri 1 olmalıdır: std::accumulate(b, e, 1, "
+            "std::multiplies<>()).",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -1352,7 +1371,7 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .type = QuestionType::FillBlank, .difficulty = Difficulty::Easy,
         .prompt = "std::vector<int> v = {2, 3, 5};\nint toplam = std::accumulate(v.begin(), v.end(), 0);\nstd::cout << toplam;\nEkran çıktısı _____ olur.",
         .acceptedAnswers = {"10"},
-        .explanation = "2+3+5=10.",
+        .explanation = "Başlangıç değeri 0'a elemanlar eklenir: 2 + 3 + 5 = 10.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -1539,7 +1558,7 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "std::ofstream, bir dosyaya yazmak için kullanılır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "<< operatörüyle, std::cout'a yazar gibi dosyaya yazılır.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -1555,7 +1574,7 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "Var olan bir dosyanın sonuna eklemek için std::ios::app modu kullanılmalıdır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "Varsayılan mod dosyanın eski içeriğini siler; app ise yazılanı sona ekler.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -1563,7 +1582,8 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "Bir dosyaya yazmadan önce .is_open() ile kontrol yapmak iyi bir uygulamadır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Klasör yoksa ya da izin verilmiyorsa dosya açılamaz ve yazılanlar sessizce kaybolur.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -1579,7 +1599,7 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "std::ofstream, <fstream> başlığını gerektirir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "ifstream ve fstream de aynı başlıktadır.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -1782,7 +1802,7 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "std::ifstream, bir dosyadan okumak için kullanılır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = ">> ile kelime kelime, std::getline ile satır satır okunabilir.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -1806,7 +1826,8 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "std::ifstream'in başarıyla açılıp açılmadığı .is_open() ile kontrol edilebilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "if (!dosya) da aynı amaçla kullanılabilir; açılamadıysa okuma yapılmamalıdır.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -1822,7 +1843,9 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "Var olmayan bir dosya için std::ifstream açmak derleme hatası vermez, sadece is_open() false döner.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Dosyanın varlığı ancak program çalışırken bilinebilir; bu yüzden sonuç "
+            "denetlenmelidir.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -2025,7 +2048,8 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "throw, bir istisna fırlatır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "throw'dan sonraki satırlar çalışmaz; denetim uygun bir catch bloğuna geçer.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -2041,7 +2065,9 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "İstisnaları değer olarak (referans olmadan) yakalamak object slicing'e yol açabilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Türetilmiş istisna taban sınıfa kopyalanırken kendine özgü bilgisi kesilir; const "
+            "std::exception& ile yakalanmalıdır.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -2049,7 +2075,9 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "Birden fazla catch bloğu varsa, yazıldıkları sırayla denenir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "İlk uyan blok çalışır; bu yüzden özel türler, genel std::exception'dan önce "
+            "yazılmalıdır.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -2268,7 +2296,9 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "std::unique_ptr, dinamik bir nesneyi tek başına (exclusive) sahiplenir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Kopyalanamaması bu tek sahipliği korur; paylaşım gerekiyorsa std::shared_ptr "
+            "kullanılır.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -2284,7 +2314,7 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "std::unique_ptr, std::move ile taşınabilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "Taşımadan sonra kaynak pointer nullptr olur, sahiplik hedefe geçer.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -2292,7 +2322,7 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "std::unique_ptr, kapsam dışına çıktığında sahip olduğu nesneyi otomatik olarak siler.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "İstisna fırlatılsa bile temizlik yapılır; elle delete yazmak gerekmez.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -2308,7 +2338,7 @@ void appendSection10Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "std::unique_ptr, bir fonksiyondan değer olarak (by value) döndürülebilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "Dönüşte sahiplik kendiliğinden taşınır; std::move yazmak gerekmez.",
         .baseXp = 20,
     });
     questions.push_back(Question{

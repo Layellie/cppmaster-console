@@ -81,7 +81,7 @@ void appendSection9Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "std::pair, iki farklı türden değeri tek bir nesnede birlikte tutabilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "std::pair<std::string, int> bir isim ile yaşı birlikte taşıyabilir.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -89,7 +89,7 @@ void appendSection9Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "pair elemanlarına .first ve .second ile erişilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "first ve second fonksiyon değil üye değişkendir; parantez yazılmaz.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -105,7 +105,9 @@ void appendSection9Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "std::make_pair, türleri argümanlardan otomatik çıkarır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "std::make_pair(\"a\", 1) yazarken <...> gerekmez; C++17'de std::pair p(\"a\", 1) de "
+            "çalışır.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -113,7 +115,7 @@ void appendSection9Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "İki pair, elemanları eşitse operator== ile karşılaştırılabilir (elemanların türleri karşılaştırmayı destekliyorsa).",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "Önce first, sonra second karşılaştırılır; ikisi de eşitse sonuç true olur.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -193,7 +195,7 @@ void appendSection9Questions(std::vector<Question>& questions) {
         .type = QuestionType::PredictOutput, .difficulty = Difficulty::Medium,
         .prompt = "std::pair<int,int> p(7, 3);\nstd::cout << p.first - p.second;\nYukarıdaki kodun ekran çıktısı nedir?",
         .acceptedAnswers = {"4"},
-        .explanation = "7 - 3 = 4.",
+        .explanation = "first 7, second 3'tür; 7 - 3 = 4.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -324,7 +326,7 @@ void appendSection9Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "std::tuple, ikiden fazla farklı türden değeri tek bir nesnede tutabilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "İki değer için pair yeterlidir; tuple üç ve daha fazlasını da taşır.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -332,7 +334,9 @@ void appendSection9Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "tuple elemanlarına std::get<Index> ile erişilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "İndeks derleme zamanı sabiti olmalıdır; get<i> içinde çalışma zamanı değişkeni "
+            "kullanılamaz.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -348,7 +352,9 @@ void appendSection9Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "std::tuple, pair'in ikiden fazla elemana genelleştirilmiş halidir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "İki elemanlı bir tuple, pair ile aynı bilgiyi taşır ama first/second isimleri "
+            "yoktur.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -356,7 +362,7 @@ void appendSection9Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "İki tuple, tüm elemanları eşitse operator== ile karşılaştırılabilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "Elemanlar sırayla karşılaştırılır ve her birinin == desteklemesi gerekir.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -412,7 +418,7 @@ void appendSection9Questions(std::vector<Question>& questions) {
         .type = QuestionType::FillBlank, .difficulty = Difficulty::Medium,
         .prompt = "std::tuple<int,int> t(2,2);\nstd::cout << std::get<0>(t) * std::get<1>(t);\nEkran çıktısı _____ olur.",
         .acceptedAnswers = {"4"},
-        .explanation = "2 * 2 = 4.",
+        .explanation = "get<0> ve get<1> iki elemanı verir: 2 * 2 = 4.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -567,7 +573,7 @@ void appendSection9Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "std::set, tekrarsız elemanları otomatik olarak sıralı sırada tutar.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "Var olan bir değeri yeniden eklemek seti değiştirmez.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -583,7 +589,7 @@ void appendSection9Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "set üzerinde bir for döngüsüyle gezinmek, elemanları her zaman artan sırada verir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "Set elemanları sıralı tutulur; ekleme sırası önemini yitirir.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -599,7 +605,9 @@ void appendSection9Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = ".find() ile bir elemanın sette olup olmadığı kontrol edilebilir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Bulamazsa end() döner: if (s.find(3) != s.end()). C++20'de s.contains(3) de "
+            "kullanılabilir.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -810,7 +818,8 @@ void appendSection9Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "std::map, anahtarları otomatik olarak sıralı (artan) sırada tutar.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Sıralama anahtarın operator< karşılaştırmasına göredir; değere göre değildir.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -818,7 +827,9 @@ void appendSection9Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "operator[] ile olmayan bir anahtarı okumak, o anahtarı map'e otomatik olarak ekler.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Yeni değer varsayılan ilklendirilir (int için 0). Yalnızca denetlemek için find "
+            "veya contains kullanılmalıdır.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -842,7 +853,7 @@ void appendSection9Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "std::map üzerinde bir for döngüsüyle gezinmek, anahtarları her zaman sıralı (artan) sırada verir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "Ekleme sırası korunmaz; döngü en küçük anahtardan başlar.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -1053,7 +1064,7 @@ void appendSection9Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "std::unordered_map, anahtarları bir hash tablosunda tutar.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "Bu sayede arama ortalama sabit zamandadır; karşılığında sıralama yoktur.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -1069,7 +1080,8 @@ void appendSection9Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "std::unordered_map üzerinde iterasyon sırası tanımsızdır (implementation-defined).",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Sıra, hash fonksiyonuna ve tablo boyutuna bağlıdır; çıktıda ona güvenilmemelidir.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -1085,7 +1097,9 @@ void appendSection9Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "std::unordered_map'in operator[]'i de, std::map gibi, olmayan bir anahtarı okurken onu otomatik olarak ekler.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Yalnızca var mı diye bakmak için find veya contains kullanmak istenmeyen eklemeyi "
+            "önler.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -1296,7 +1310,7 @@ void appendSection9Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "std::stack, LIFO (son giren ilk çıkar) mantığıyla çalışır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "Üst üste konan tabaklar gibi: en son konan ilk alınır.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -1312,7 +1326,7 @@ void appendSection9Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "std::stack'te top(), en üstteki elemanı kaldırmadan döndürür.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "Elemanı silmek için ayrıca pop() çağrılır; pop() değer döndürmez.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -1328,7 +1342,7 @@ void appendSection9Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "std::stack kopyalandığında, kopya bağımsız bir yığındır; birini değiştirmek diğerini etkilemez.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "Kopyalama bütün elemanları kopyalar; ortak bellek kalmaz.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -1539,7 +1553,7 @@ void appendSection9Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "std::queue, FIFO (ilk giren ilk çıkar) mantığıyla çalışır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "Gişe kuyruğu gibi: önce gelen önce çıkar.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -1555,7 +1569,7 @@ void appendSection9Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "std::queue'da front(), en öndeki elemana bakar (kaldırmaz).",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "Kaldırmak için pop() çağrılır. Kuyruk boşken front() tanımsız davranıştır.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -1571,7 +1585,7 @@ void appendSection9Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "std::queue kopyalandığında, kopya bağımsız bir kuyruktur.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "Elemanlar kopyalanır; bir kuyruktan pop() yapmak diğerini etkilemez.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -1782,7 +1796,9 @@ void appendSection9Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "std::deque, hem başa hem sona ekleme/çıkarma destekler.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "push_front, push_back, pop_front ve pop_back işlemlerinin hepsi hızlıdır; vector'de "
+            "push_front yoktur.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -1798,7 +1814,7 @@ void appendSection9Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "std::deque, operator[] ile rastgele erişime (random access) izin verir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "d[i] ile her elemana sabit zamanda ulaşılır; std::list bunu desteklemez.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -1814,7 +1830,7 @@ void appendSection9Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "std::deque üzerinde range-for döngüsüyle gezinmek mümkündür.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "deque begin() ve end() sağladığı için diğer konteynerler gibi gezilebilir.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -2025,7 +2041,7 @@ void appendSection9Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "std::priority_queue, varsayılan olarak bir max-heap gibi davranır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "top() her zaman en büyük elemanı verir; ekleme sırası önemli değildir.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -2041,7 +2057,9 @@ void appendSection9Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "Min-heap davranışı için std::greater<T> üçüncü şablon argümanı olarak verilmelidir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "std::priority_queue<int, std::vector<int>, std::greater<int>> yazılır ve top() en "
+            "küçüğü verir.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -2057,7 +2075,8 @@ void appendSection9Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "std::priority_queue'da pop(), en yüksek öncelikli (varsayılan olarak en büyük) elemanı kaldırır.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Kaldırılacak değeri okumak için önce top() çağrılmalıdır; pop() değer döndürmez.",
         .baseXp = 20,
     });
     questions.push_back(Question{
@@ -2268,7 +2287,9 @@ void appendSection9Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::VeryEasy,
         .prompt = "Iterator'lar, STL konteynerlerini tek tip bir şekilde gezmenin yoludur.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "begin(), end(), ++ ve * kullanımı vector, set ve map için aynıdır; algoritmalar bu "
+            "ortaklığa dayanır.",
         .baseXp = 5,
     });
     questions.push_back(Question{
@@ -2284,7 +2305,9 @@ void appendSection9Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "range-for döngüsü, açık bir iterator döngüsünün kısa yazımıdır (syntactic sugar).",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation =
+            "Derleyici for (int x : v) ifadesini begin() ile end() arasındaki bir iterator "
+            "döngüsüne çevirir.",
         .baseXp = 10,
     });
     questions.push_back(Question{
@@ -2300,7 +2323,7 @@ void appendSection9Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Medium,
         .prompt = "Bir iterator'a ++ uygulamak, onu bir sonraki elemana ilerletir.",
         .acceptedAnswers = {"1"},
-        .explanation = "Doğru.",
+        .explanation = "end() iterator'ına ++ uygulamak ise tanımsız davranıştır.",
         .baseXp = 20,
     });
     questions.push_back(Question{

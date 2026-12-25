@@ -49,6 +49,8 @@ add_library(CppMasterConsoleLib STATIC
     src/LessonContentSection8.cpp
     src/LessonContentSection9.cpp
     src/LessonContentSection10.cpp
+    src/LessonContentSection11.cpp
+    src/LessonContentSection12.cpp
     src/ConsoleUI.h
     src/ConsoleUI.cpp
     src/Question.h
@@ -64,6 +66,8 @@ add_library(CppMasterConsoleLib STATIC
     src/QuestionsSection8.cpp
     src/QuestionsSection9.cpp
     src/QuestionsSection10.cpp
+    src/QuestionsSection11.cpp
+    src/QuestionsSection12.cpp
     src/QuestionsScenarioMatching.cpp
     src/QuestionsSection1.cpp
     src/QuizEngine.h

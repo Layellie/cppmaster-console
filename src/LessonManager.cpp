@@ -133,6 +133,28 @@ constexpr TopicSeed kTopicSeeds[] = {
     {98, 10, "Dosyadan okuma"},
     {99, 10, "try-catch"},
     {100, 10, "unique_ptr"},
+    // Bölüm 11: Modern C++ araçları
+    {101, 11, "Move semantics"},
+    {102, 11, "Rule of five"},
+    {103, 11, "shared_ptr ve weak_ptr"},
+    {104, 11, "Sınıf şablonları"},
+    {105, 11, "constexpr"},
+    {106, 11, "Structured bindings"},
+    {107, 11, "std::optional"},
+    {108, 11, "std::variant"},
+    {109, 11, "std::string_view"},
+    {110, 11, "std::chrono"},
+    // Bölüm 12: İleri C++ ve profesyonel geliştirme
+    {111, 12, "Concepts"},
+    {112, 12, "Ranges"},
+    {113, 12, "std::thread"},
+    {114, 12, "std::mutex"},
+    {115, 12, "std::async ve future"},
+    {116, 12, "Header ve source ayrımı"},
+    {117, 12, "CMake temelleri"},
+    {118, 12, "Hata ayıklama"},
+    {119, 12, "Birim testi"},
+    {120, 12, "Undefined behavior"},
 };
 
 void applyIntroLessonContent(std::vector<Lesson>& lessons) {
@@ -391,6 +413,8 @@ LessonManager::LessonManager() {
         "İleri nesne yönelimli özellikler",
         "STL veri yapıları",
         "Algoritmalar, dosyalar ve hata yönetimi",
+        "Modern C++ araçları",
+        "İleri C++ ve profesyonel geliştirme",
     };
 
     lessons_.reserve(std::size(kTopicSeeds));
@@ -412,6 +436,8 @@ LessonManager::LessonManager() {
     applySection8LessonContent(lessons_);
     applySection9LessonContent(lessons_);
     applySection10LessonContent(lessons_);
+    applySection11LessonContent(lessons_);
+    applySection12LessonContent(lessons_);
 
     buildIndexes();
 }
