@@ -4,7 +4,7 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/)
 biçimini, sürüm numaraları ise [Semantic Versioning](https://semver.org/)
 kurallarını izler.
 
-## [Yayımlanmadı]
+## [1.2.0] - 2026-12-25
 
 ### Eklenenler
 
