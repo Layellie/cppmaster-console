@@ -4,6 +4,44 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/)
 biçimini, sürüm numaraları ise [Semantic Versioning](https://semver.org/)
 kurallarını izler.
 
+## [Yayımlanmadı]
+
+### Eklenenler
+
+- **Müfredat 120 konuya çıktı.** Bölüm 11 (move semantics, rule of five,
+  `shared_ptr`/`weak_ptr`, sınıf şablonları, `constexpr`, structured bindings,
+  `optional`, `variant`, `string_view`, `chrono`) ve Bölüm 12 (concepts,
+  ranges, `thread`, `mutex`, `async`, header/source ayrımı, CMake, hata
+  ayıklama, birim testi, undefined behavior) eklendi.
+- 580 yeni soru yazıldı; toplam 3.488 soru.
+- Kod yazma alıştırmaları 25'ten 50'ye çıktı. Bilgisayarda bir C++ derleyicisi
+  varsa çözüm derlenip test girdileriyle çalıştırılıyor, beklenen ve çıkan
+  sonuç gösteriliyor. Çözümler `data/cozumler/` altına kaydediliyor.
+- Zayıf konu çalışması, konu bazında başarı grafiği, günlük hedef ve seri,
+  konu arama ve kopya kâğıdı ekranları eklendi.
+- `CppMasterConsoleExerciseTests` hedefi her alıştırmanın örnek çözümünü kendi
+  testleriyle doğruluyor.
+
+### Değiştirilenler
+
+- Şıklar her soruda karıştırılıyor. Önceden doğru cevapların %86'sı A veya
+  B'deydi.
+- Sınav soruları sabit listeden değil havuzdan rastgele seçiliyor.
+- Günlük Tekrar aralıklı tekrara geçti: 1, 3, 7, 14 ve 30 gün. Eski yanlış
+  kayıtları korunuyor ve hemen tekrar edilecek sayılıyor.
+- Ana menü numaraları değişti (yeni ekranlar araya eklendi).
+- Kod cevaplarında anlam taşımayan boşluklar artık yanlış sayılmıyor.
+
+### Düzeltilenler
+
+- "Ustalaşıldı" konu durumuna hiçbir zaman ulaşılamıyordu; konu testini en az
+  %90 ile tekrar geçmek artık bu durumu veriyor.
+- Açıklaması yalnızca "Doğru." veya kısa bir işlem olan 173 soruya gerçek
+  açıklama yazıldı.
+- `std::max` ve `std::min` için "yalnızca iki argüman alır" diyen hatalı soru
+  düzeltildi.
+- Tırnak içindeki parantezler kod alıştırmasında dengesiz parantez sayılıyordu.
+
 ## [1.1.0] - 2026-11-24
 
 ### Eklenenler
