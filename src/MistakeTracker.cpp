@@ -1,6 +1,8 @@
 #include "MistakeTracker.h"
 
 #include <algorithm>
+#include <array>
+#include <cstddef>
 #include <cstdint>
 #include <ctime>
 #include <filesystem>
@@ -14,6 +16,8 @@
 
 namespace {
 
+constexpr std::array<int, 5> kReviewIntervalDays = {1, 3, 7, 14, 30};
+
 bool tryParseEpochSeconds(const std::string& text, std::chrono::system_clock::time_point& outTime) {
     std::int64_t seconds = 0;
     if (!tryParseInt64(text, seconds)) {
@@ -25,7 +29,7 @@ bool tryParseEpochSeconds(const std::string& text, std::chrono::system_clock::ti
 
 }  // namespace
 
-void MistakeTracker::recordWrong(int questionId) {
+void MistakeTracker::recordWrong(int questionId, int today) {
     const auto now = std::chrono::system_clock::now();
     const auto it = recordsByQuestionId_.find(questionId);
     if (it == recordsByQuestionId_.end()) {
@@ -35,19 +39,33 @@ void MistakeTracker::recordWrong(int questionId) {
         record.lastWrongAt = now;
         record.wrongCount = 1;
         record.correctAfterWrongCount = 0;
+        record.nextReviewDay = today + kReviewIntervalDays.front();
         recordsByQuestionId_[questionId] = record;
     } else {
         it->second.lastWrongAt = now;
         ++it->second.wrongCount;
+        it->second.reviewStage = 0;
+        it->second.nextReviewDay = today + kReviewIntervalDays.front();
     }
 }
 
-void MistakeTracker::recordCorrectRetry(int questionId) {
+void MistakeTracker::recordCorrectRetry(int questionId, int today) {
     const auto it = recordsByQuestionId_.find(questionId);
     if (it == recordsByQuestionId_.end()) {
         return;
     }
-    ++it->second.correctAfterWrongCount;
+    MistakeRecord& record = it->second;
+    ++record.correctAfterWrongCount;
+    if (today < record.nextReviewDay) {
+        return;
+    }
+    ++record.reviewStage;
+    const auto stage = static_cast<std::size_t>(record.reviewStage);
+    if (stage >= kReviewIntervalDays.size()) {
+        recordsByQuestionId_.erase(it);
+        return;
+    }
+    record.nextReviewDay = today + kReviewIntervalDays[stage];
 }
 
 bool MistakeTracker::hasMistake(int questionId) const {
@@ -76,6 +94,24 @@ std::vector<MistakeRecord> MistakeTracker::allMistakesOldestFirst() const {
         return left.lastWrongAt < right.lastWrongAt;
     });
     return result;
+}
+
+std::vector<MistakeRecord> MistakeTracker::dueMistakes(int today) const {
+    std::vector<MistakeRecord> result = allMistakesOldestFirst();
+    std::erase_if(
+        result, [today](const MistakeRecord& record) { return record.nextReviewDay > today; });
+    std::ranges::stable_sort(result, {}, &MistakeRecord::nextReviewDay);
+    return result;
+}
+
+std::optional<int> MistakeTracker::nextReviewDay() const {
+    std::optional<int> earliest;
+    for (const auto& [questionId, record] : recordsByQuestionId_) {
+        if (!earliest.has_value() || record.nextReviewDay < *earliest) {
+            earliest = record.nextReviewDay;
+        }
+    }
+    return earliest;
 }
 
 bool MistakeTracker::loadFromFile(const std::string& filePath, const std::string& backupPath) {
@@ -117,6 +153,18 @@ bool MistakeTracker::loadFromFile(const std::string& filePath, const std::string
             corrupted = true;
             break;
         }
+        // Absent in files saved before spaced repetition was added.
+        std::string stageText;
+        std::string nextReviewText;
+        if (lineStream >> stageText) {
+            lineStream >> nextReviewText;
+            if (!tryParseInt(stageText, record.reviewStage) ||
+                !tryParseInt(nextReviewText, record.nextReviewDay) || record.reviewStage < 0 ||
+                std::cmp_greater_equal(record.reviewStage, kReviewIntervalDays.size())) {
+                corrupted = true;
+                break;
+            }
+        }
         parsedRecords[record.questionId] = record;
     }
 
@@ -139,7 +187,8 @@ bool MistakeTracker::saveToFile(const std::string& filePath) const {
         buffer << "mistake " << record.questionId << ' '
                << std::chrono::system_clock::to_time_t(record.firstWrongAt) << ' '
                << std::chrono::system_clock::to_time_t(record.lastWrongAt) << ' '
-               << record.wrongCount << ' ' << record.correctAfterWrongCount << '\n';
+               << record.wrongCount << ' ' << record.correctAfterWrongCount << ' '
+               << record.reviewStage << ' ' << record.nextReviewDay << '\n';
     }
     return atomicWriteTextFile(filePath, buffer.str());
 }

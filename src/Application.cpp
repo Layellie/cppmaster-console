@@ -12,18 +12,20 @@
 #include <system_error>
 #include <vector>
 
+#include "Calendar.h"
 #include "CodeExerciseSession.h"
 #include "ExamSession.h"
 #include "LevelSystem.h"
 #include "MenuFormatting.h"
 #include "QuizSession.h"
 #include "SettingsScreen.h"
+#include "StudyTools.h"
 #include "TopicLock.h"
 
 namespace {
 
 constexpr int kMinChoice = 0;
-constexpr int kMaxChoice = 10;
+constexpr int kMaxChoice = 13;
 constexpr int kMinTopicId = 0;
 
 std::uint64_t createSeed() {
@@ -72,6 +74,13 @@ Application::Application()
             std::string(kAchievementsBackupPath) + ") ve sıfırlandı.");
     }
 
+    const bool activityCorrupted = activity_.loadFromFile(kActivityFilePath, kActivityBackupPath);
+    if (activityCorrupted) {
+        ui_.printLine(
+            "Uyarı: etkinlik dosyası bozuktu; yedeklendi (" + std::string(kActivityBackupPath) +
+            ") ve sıfırlandı.");
+    }
+
     const bool historyCorrupted =
         generationEngine_.loadHistory(kGeneratedHistoryFilePath, kGeneratedHistoryBackupPath);
     if (historyCorrupted) {
@@ -101,7 +110,9 @@ AppContext Application::makeContext() noexcept {
         .progressManager = progressManager_,
         .mistakes = mistakes_,
         .achievements = achievements_,
+        .activity = activity_,
         .codeExercises = codeExercises_,
+        .codeRunner = codeRunner_,
         .generationEngine = generationEngine_,
         .generatorRegistry = generatorRegistry_,
         .generatorScoring = generatorScoring_,
@@ -199,12 +210,14 @@ void Application::showMainMenu() {
         {{1, "Konuları Öğren"},
          {2, "Hızlı Test"},
          {3, "Günlük Tekrar"},
-         {4, "Hatalarımı Çöz"}},
-        {{5, "Kod Yazma Alıştırmaları"},
-         {6, "Seviye Sınavı"},
-         {7, "İstatistiklerim"},
-         {8, "Başarımlar"}},
-        {{9, "Ayarlar"}, {10, "İlerlemeyi Sıfırla"}, {0, "Çıkış"}},
+         {4, "Hatalarımı Çöz"},
+         {5, "Zayıf Konularım"}},
+        {{6, "Kod Yazma Alıştırmaları"},
+         {7, "Seviye Sınavı"},
+         {8, "Konu Ara"},
+         {9, "Kopya Kâğıdı"},
+         {10, "İstatistiklerim"}},
+        {{11, "Başarımlar"}, {12, "Ayarlar"}, {13, "İlerlemeyi Sıfırla"}, {0, "Çıkış"}},
     };
     const MenuLayout menu = layOutMenuColumns(ui_, columns);
 
@@ -218,6 +231,18 @@ void Application::showMainMenu() {
     ui_.printLine(
         "Seviye: " +
         ui_.colorize(level.name + " (Seviye " + std::to_string(level.level) + ")", TextColor::Magenta));
+    const int today = currentLocalDay();
+    const DayActivity todayActivity = activity_.activityOn(today);
+    ui_.printLine(
+        "Bugün: " +
+        ui_.colorize(
+            std::to_string(todayActivity.answered) + "/" +
+                std::to_string(settings_.dailyGoalQuestionCount) + " soru",
+            todayActivity.goalMet ? TextColor::Green : TextColor::Yellow) +
+        "   Seri: " +
+        ui_.colorize(std::to_string(activity_.goalStreak(today)) + " gün", TextColor::Yellow) +
+        "   Tekrar bekleyen: " +
+        ui_.colorize(std::to_string(mistakes_.dueMistakes(today).size()), TextColor::Yellow));
     ui_.printLine("");
     for (const std::string& line : menu.lines) {
         ui_.printLine(line);
@@ -241,21 +266,30 @@ void Application::handleChoice(int choice) {
             showMistakeReview();
             break;
         case 5:
-            runCodeExercises();
+            runWeakTopics();
             break;
         case 6:
-            showExamMenu();
+            runCodeExercises();
             break;
         case 7:
-            showStatistics();
+            showExamMenu();
             break;
         case 8:
-            showAchievements();
+            searchTopic();
             break;
         case 9:
-            showSettingsMenu();
+            showCheatSheet();
             break;
         case 10:
+            showStatistics();
+            break;
+        case 11:
+            showAchievements();
+            break;
+        case 12:
+            showSettingsMenu();
+            break;
+        case 13:
             resetProgress();
             break;
         case 0:
@@ -396,6 +430,7 @@ void Application::resetProgress() {
     progress_ = UserProgress(topicCount);
     mistakes_ = MistakeTracker();
     achievements_ = AchievementTracker();
+    activity_ = ActivityTracker();
 
     saveProgress();
     if (!mistakes_.saveToFile(kMistakesFilePath)) {
@@ -403,6 +438,10 @@ void Application::resetProgress() {
     }
     if (!achievements_.saveToFile(kAchievementsFilePath)) {
         ui_.printError("Uyarı: başarımlar dosyası kaydedilemedi.");
+    }
+
+    if (!activity_.saveToFile(kActivityFilePath)) {
+        ui_.printError("Uyarı: etkinlik dosyası kaydedilemedi.");
     }
 
     ui_.printLine("İlerlemen sıfırlandı.");
@@ -424,6 +463,24 @@ void Application::showAchievements() {
 void Application::runDailyReview() {
     AppContext context = makeContext();
     runDailyReviewSession(context);
+}
+
+void Application::runWeakTopics() {
+    AppContext context = makeContext();
+    runWeakTopicsSession(context);
+}
+
+void Application::searchTopic() {
+    AppContext context = makeContext();
+    const int topicId = runTopicSearchSession(context);
+    if (topicId != 0) {
+        openTopic(topicId);
+    }
+}
+
+void Application::showCheatSheet() {
+    AppContext context = makeContext();
+    showCheatSheetSession(context);
 }
 
 void Application::runQuickTest() {

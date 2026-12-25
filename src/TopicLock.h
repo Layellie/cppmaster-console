@@ -26,9 +26,14 @@
 
 // Retaking a topic quiz and scoring below the pass threshold must not revoke
 // a previously earned Completed/Mastered status (which could even re-lock
-// the following topic).
-[[nodiscard]] inline TopicStatus nextTopicStatusAfterQuiz(TopicStatus current, bool passed) {
+// the following topic). Mastery takes an excellent score on a topic that was
+// already completed: one lucky first attempt is not enough.
+[[nodiscard]] inline TopicStatus nextTopicStatusAfterQuiz(
+    TopicStatus current, bool passed, bool excellent = false) {
     if (passed) {
+        if (current == TopicStatus::Completed && excellent) {
+            return TopicStatus::Mastered;
+        }
         return current == TopicStatus::Mastered ? TopicStatus::Mastered : TopicStatus::Completed;
     }
     if (current == TopicStatus::Completed || current == TopicStatus::Mastered) {

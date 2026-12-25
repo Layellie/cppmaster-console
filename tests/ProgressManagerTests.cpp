@@ -192,3 +192,21 @@ TEST_CASE(ProgressManager_NegativeOrInconsistentCountersAreTreatedAsCorrupted) {
     std::filesystem::remove(path);
     std::filesystem::remove(backup);
 }
+
+TEST_CASE(ProgressManager_SaveFromTheHundredTopicVersionLoadsWithNewTopicsNotStarted) {
+    const std::string path = "tests/test_data/progress_hundred_topics.txt";
+    const ProgressManager manager;
+    UserProgress old(100);
+    old.addXp(1700);
+    old.setUnlockedUpToTopicId(20);
+    old.setStatus(100, TopicStatus::Completed);
+    CHECK(manager.save(old, path, 100));
+
+    const auto loaded = manager.load(path, path + ".backup", 120);
+    CHECK(!loaded.wasCorrupted);
+    CHECK(loaded.progress.totalXp() == 1700);
+    CHECK(loaded.progress.unlockedUpToTopicId() == 20);
+    CHECK(loaded.progress.statusOf(100) == TopicStatus::Completed);
+    CHECK(loaded.progress.statusOf(101) == TopicStatus::NotStarted);
+    std::filesystem::remove(path);
+}

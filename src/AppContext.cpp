@@ -5,6 +5,7 @@
 #include <system_error>
 
 #include "LevelSystem.h"
+#include "TopicLock.h"
 
 void ensureDataDirectoryExists(const ConsoleUI& ui) {
     std::error_code errorCode;
@@ -26,6 +27,12 @@ void saveProgress(AppContext& context) {
             static_cast<int>(context.lessons.allLessons().size()))) {
         context.ui.printError("Uyarı: ilerleme dosyası kaydedilemedi.");
     }
+}
+
+bool isTopicReachable(const AppContext& context, int topicId) {
+    return topicIsUnlocked(
+        context.settings.topicLockEnabled, topicId, context.progress.unlockedUpToTopicId(),
+        context.progress.statusOf(topicId - 1));
 }
 
 void awardXpAndCheckLevelUp(AppContext& context, int amount) {

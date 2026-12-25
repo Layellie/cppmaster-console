@@ -2,10 +2,10 @@
 
 #include "TestRunner.h"
 
-TEST_CASE(LessonManager_HasOneHundredTopicsAcrossTenSections) {
+TEST_CASE(LessonManager_HasOneHundredTwentyTopicsAcrossTwelveSections) {
     LessonManager manager;
-    CHECK(manager.allLessons().size() == 100);
-    CHECK(manager.sectionCount() == 10);
+    CHECK(manager.allLessons().size() == 120);
+    CHECK(manager.sectionCount() == 12);
 }
 
 TEST_CASE(LessonManager_TopicsOneToTenHaveRealContent) {
@@ -13,17 +13,23 @@ TEST_CASE(LessonManager_TopicsOneToTenHaveRealContent) {
     for (int topicId = 1; topicId <= 10; ++topicId) {
         const auto lesson = manager.findById(topicId);
         CHECK(lesson.has_value());
+        if (!lesson.has_value()) {
+            continue;
+        }
         CHECK(!lesson->explanation.empty());
         CHECK(!lesson->syntax.empty());
         CHECK(!lesson->exampleCode.empty());
     }
 }
 
-TEST_CASE(LessonManager_TopicsElevenToHundredHaveRealContent) {
+TEST_CASE(LessonManager_TopicsElevenToHundredTwentyHaveRealContent) {
     LessonManager manager;
-    for (int topicId = 11; topicId <= 100; ++topicId) {
+    for (int topicId = 11; topicId <= 120; ++topicId) {
         const auto lesson = manager.findById(topicId);
         CHECK(lesson.has_value());
+        if (!lesson.has_value()) {
+            continue;
+        }
         CHECK(!lesson->explanation.empty());
         CHECK(!lesson->syntax.empty());
         CHECK(!lesson->exampleCode.empty());
@@ -33,7 +39,7 @@ TEST_CASE(LessonManager_TopicsElevenToHundredHaveRealContent) {
 TEST_CASE(LessonManager_FindByIdReturnsNulloptForUnknownId) {
     LessonManager manager;
     CHECK(!manager.findById(0).has_value());
-    CHECK(!manager.findById(101).has_value());
+    CHECK(!manager.findById(121).has_value());
 }
 
 TEST_CASE(LessonManager_SectionTitleAndLessonsInSectionAreConsistent) {

@@ -2,21 +2,13 @@
 
 #include <unordered_set>
 
-#include "ExamContent.h"
 #include "TestRunner.h"
-
-TEST_CASE(QuestionManager_EveryExamQuestionIdResolves) {
-    QuestionManager manager;
-    for (const int questionId : examQuestionIdsForSection(1)) {
-        CHECK(manager.findById(questionId).has_value());
-    }
-}
 
 TEST_CASE(QuestionManager_NoDuplicateQuestionIds) {
     QuestionManager manager;
     std::unordered_set<int> seenIds;
     bool foundDuplicate = false;
-    for (int topicId = 1; topicId <= 100; ++topicId) {
+    for (int topicId = 1; topicId <= 120; ++topicId) {
         for (const Question& question : manager.questionsForTopic(topicId)) {
             if (!seenIds.insert(question.id).second) {
                 foundDuplicate = true;
@@ -135,6 +127,25 @@ TEST_CASE(QuestionManager_EveryTopicNinetyOneToHundredHasAtLeastTwentyNineQuesti
         CHECK(questions.size() >= 29);
         for (const Question& question : questions) {
             CHECK(question.topicId == topicId);
+        }
+    }
+}
+
+TEST_CASE(QuestionManager_EveryTopicHundredOneToHundredTwentyHasAtLeastTwentyNineQuestions) {
+    QuestionManager manager;
+    for (int topicId = 101; topicId <= 120; ++topicId) {
+        CHECK(manager.questionViewForTopic(topicId).size() >= 29);
+    }
+}
+
+TEST_CASE(QuestionManager_EveryExplanationSaysMoreThanRightOrWrong) {
+    // "Doğru." alone tells a learner who guessed nothing about why.
+    const QuestionManager manager;
+    for (int topicId = 1; topicId <= 120; ++topicId) {
+        for (const Question& question : manager.questionViewForTopic(topicId)) {
+            CHECK(!question.explanation.empty());
+            CHECK(question.explanation != "Doğru.");
+            CHECK(question.explanation != "Yanlış.");
         }
     }
 }

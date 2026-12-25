@@ -57,6 +57,24 @@ TEST_CASE(QuizEngine_CompleteLine_CaseSensitiveWhitespaceCollapsed) {
     CHECK(!engine.evaluate(question, "TOPLAM + 5").correct);
 }
 
+TEST_CASE(QuizEngine_CodeAnswersIgnoreSpacingThatDoesNotSeparateWords) {
+    QuizEngine engine;
+    const Question fix = makeQuestion(QuestionType::FixCode, {"auto [a, b] = p;"});
+    CHECK(engine.evaluate(fix, "auto [a,b]=p;").correct);
+    CHECK(engine.evaluate(fix, "auto[a, b] = p ;").correct);
+    CHECK(!engine.evaluate(fix, "auto [ab] = p;").correct);
+
+    const Question declaration = makeQuestion(QuestionType::CompleteLine, {"int x = 5;"});
+    CHECK(!engine.evaluate(declaration, "intx = 5;").correct);
+
+    const Question text = makeQuestion(QuestionType::FixCode, {"cout << \"a, b\";"});
+    CHECK(engine.evaluate(text, "cout<<\"a, b\";").correct);
+    CHECK(!engine.evaluate(text, "cout << \"a,b\";").correct);
+
+    const Question output = makeQuestion(QuestionType::PredictOutput, {"1 - 2"});
+    CHECK(!engine.evaluate(output, "1-2").correct);
+}
+
 TEST_CASE(QuizEngine_PredictOutput_CaseSensitiveMatch) {
     QuizEngine engine;
     const Question question = makeQuestion(QuestionType::PredictOutput, {"8"});
@@ -93,6 +111,15 @@ TEST_CASE(QuizEngine_WriteCode_RequiresAllSubstringsAndBalancedBrackets) {
 
     const Question bracketQuestion = makeQuestion(QuestionType::WriteCode, {"cin"});
     CHECK(!engine.evaluate(bracketQuestion, "if (true) { cin >> x; cout << x;").correct);
+}
+
+TEST_CASE(QuizEngine_WriteCode_BracketsInsideLiteralsAndCommentsDoNotCount) {
+    QuizEngine engine;
+    const Question question = makeQuestion(QuestionType::WriteCode, {"main"});
+    CHECK(engine.evaluate(question, "int main() { char c = ')'; }").correct);
+    CHECK(engine.evaluate(question, "int main() { auto s = \"}\\\"(\"; } // :)").correct);
+    CHECK(engine.evaluate(question, "int main() { int x = 1'000; /* ( */ }").correct);
+    CHECK(!engine.evaluate(question, "int main() { char c = '}';").correct);
 }
 
 TEST_CASE(QuizEngine_LenientCaseSensitivitySettingAcceptsDifferentCase) {

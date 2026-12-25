@@ -8,14 +8,19 @@
 #include <utility>
 #include <vector>
 
+#include "ActivityTracker.h"
 #include "AdaptiveDifficulty.h"
+#include "Calendar.h"
 #include "HintProvider.h"
+#include "QuestionPresentation.h"
 #include "QuizSelection.h"
 #include "TopicLock.h"
 
 namespace {
 
 constexpr double kPassThreshold = 0.7;
+constexpr double kMasteryThreshold = 0.9;
+constexpr std::size_t kWeakTopicsPerSession = 3;
 
 char optionLetter(std::size_t index) {
     return static_cast<char>('A' + index);
@@ -79,7 +84,25 @@ void checkAchievements(
     }
 }
 
-std::vector<Question> selectQuizQuestions(AppContext& context, int topicId) {
+// Every answered question, whatever the mode, feeds the per-topic success
+// rates and today's goal.
+void recordActivity(AppContext& context, int topicId, bool correct) {
+    const int today = currentLocalDay();
+    const bool goalReached = context.activity.recordAnswer(
+        topicId, correct, today, context.settings.dailyGoalQuestionCount);
+    if (goalReached) {
+        context.ui.printHighlight(
+            "Günlük hedefini tamamladın! Seri: " +
+            std::to_string(context.activity.goalStreak(today)) + " gün");
+        context.ui.printLine("");
+    }
+    if (!context.activity.saveToFile(kActivityFilePath)) {
+        context.ui.printError("Uyarı: etkinlik dosyası kaydedilemedi.");
+    }
+}
+
+std::vector<Question> selectQuizQuestions(
+    AppContext& context, int topicId, std::size_t questionCount) {
     const auto view = context.questions.questionViewForTopic(topicId);
     std::vector<std::size_t> shuffledIndices(view.size());
     for (std::size_t i = 0; i < view.size(); ++i) {
@@ -95,7 +118,7 @@ std::vector<Question> selectQuizQuestions(AppContext& context, int topicId) {
         pool.push_back(view[index]);
     }
     return selectQuizQuestionsFrom(
-        pool, static_cast<std::size_t>(context.settings.topicQuizQuestionCount),
+        pool, questionCount,
         [&context](const Question& question) { return context.mistakes.hasMistake(question.id); });
 }
 
@@ -132,7 +155,10 @@ void runMistakeQuestions(AppContext& context, const std::vector<MistakeRecord>& 
 }  // namespace
 
 AnswerResult askOneQuestion(
-    AppContext& context, const Question& question, bool trackMistakes, bool allowHints) {
+    AppContext& context, const Question& authoredQuestion, bool trackMistakes, bool allowHints) {
+    // Everything below, hints and the correct-answer display included, must
+    // see the same option order the learner sees.
+    const Question question = withShuffledOptions(authoredQuestion, context.randomEngine);
     context.ui.printLine(question.prompt);
 
     // Whatever the learner is expected to type — a letter or a number — is
@@ -274,6 +300,7 @@ AnswerResult askOneQuestion(
     }
 
     checkAchievements(context, question, result.correct, trackMistakes);
+    recordActivity(context, question.topicId, result.correct);
 
     saveProgress(context);
     if (trackMistakes && !context.mistakes.saveToFile(kMistakesFilePath)) {
@@ -284,7 +311,8 @@ AnswerResult askOneQuestion(
 }
 
 void runTopicQuizSession(AppContext& context, int topicId) {
-    auto remaining = selectQuizQuestions(context, topicId);
+    auto remaining = selectQuizQuestions(
+        context, topicId, static_cast<std::size_t>(context.settings.topicQuizQuestionCount));
     std::ranges::stable_sort(remaining, {}, &Question::difficulty);
     const auto totalQuestions = static_cast<int>(remaining.size());
 
@@ -353,10 +381,13 @@ void runTopicQuizSession(AppContext& context, int topicId) {
 
     awardXpAndCheckLevelUp(context, sessionXp);
 
-    const TopicStatus updatedStatus =
-        nextTopicStatusAfterQuiz(context.progress.statusOf(topicId), passed);
+    const TopicStatus previousStatus = context.progress.statusOf(topicId);
+    const TopicStatus updatedStatus = nextTopicStatusAfterQuiz(
+        previousStatus, passed, successRatio >= kMasteryThreshold);
     context.progress.setStatus(topicId, updatedStatus);
-    if (passed) {
+    if (updatedStatus == TopicStatus::Mastered && previousStatus != TopicStatus::Mastered) {
+        context.ui.printSuccess("Bu konuda ustalaştın!");
+    } else if (passed) {
         context.ui.printSuccess("Bu konu tamamlandı olarak işaretlendi.");
     } else {
         context.ui.printHighlight(
@@ -382,11 +413,24 @@ void runMistakeReviewSession(AppContext& context) {
 }
 
 void runDailyReviewSession(AppContext& context) {
-    auto mistakes = context.mistakes.allMistakesOldestFirst();
-    if (mistakes.empty()) {
+    const int today = currentLocalDay();
+    const auto nextReviewDay = context.mistakes.nextReviewDay();
+    if (!nextReviewDay.has_value()) {
         context.ui.printLine("");
         context.ui.printLine(
             "Henüz tekrar edilecek bir yanlışın yok! Önce birkaç konu testi çözmelisin.");
+        return;
+    }
+
+    auto mistakes = context.mistakes.dueMistakes(today);
+    if (mistakes.empty()) {
+        const int daysLeft = *nextReviewDay - today;
+        context.ui.printLine("");
+        context.ui.printSuccess("Bugün için tekrar edilecek soru yok.");
+        context.ui.printLine(
+            "Sıradaki tekrar: " +
+            (daysLeft == 1 ? std::string("yarın") : std::to_string(daysLeft) + " gün sonra") +
+            ". Beklemeden çalışmak için ana menüden \"Hatalarımı Çöz\"ü seçebilirsin.");
         return;
     }
 
@@ -399,6 +443,74 @@ void runDailyReviewSession(AppContext& context) {
     context.ui.printLine("Günlük tekrar başlıyor (" + std::to_string(mistakes.size()) + " soru):");
     context.ui.printLine("");
     runMistakeQuestions(context, mistakes);
+}
+
+void runWeakTopicsSession(AppContext& context) {
+    context.ui.printLine("");
+    context.ui.printHeader("ZAYIF KONULARIM");
+
+    // Quick Test can ask about topics that are still locked; those must not
+    // become reachable through here.
+    std::vector<WeakTopic> weakTopics = context.activity.weakTopics();
+    std::erase_if(weakTopics, [&context](const WeakTopic& weak) {
+        return context.lessons.findPtrById(weak.topicId) == nullptr ||
+               !isTopicReachable(context, weak.topicId);
+    });
+    if (weakTopics.empty()) {
+        context.ui.printLine(
+            "Şu an zayıf görünen bir konun yok. Bir konu, son cevaplarında başarın %70'in altına "
+            "düşünce burada listelenir (en az 5 cevap gerekir).");
+        return;
+    }
+    if (weakTopics.size() > kWeakTopicsPerSession) {
+        weakTopics.resize(kWeakTopicsPerSession);
+    }
+
+    const auto totalCount = static_cast<std::size_t>(context.settings.topicQuizQuestionCount);
+    std::vector<Question> questions;
+    for (std::size_t index = 0; index < weakTopics.size(); ++index) {
+        const WeakTopic& weak = weakTopics[index];
+        context.ui.printLine(
+            std::to_string(weak.topicId) + ". " +
+            context.lessons.findPtrById(weak.topicId)->title + " " +
+            context.ui.colorize("%" + std::to_string(weak.recentPercent), TextColor::Red));
+        // The first topics are the weakest, so they absorb the remainder.
+        const std::size_t share = (totalCount / weakTopics.size()) +
+                                  (index < totalCount % weakTopics.size() ? 1U : 0U);
+        for (Question& question : selectQuizQuestions(context, weak.topicId, share)) {
+            questions.push_back(std::move(question));
+        }
+    }
+    std::shuffle(questions.begin(), questions.end(), context.randomEngine);
+
+    context.ui.printLine("");
+    context.ui.printLine(
+        "Bu konulardan karışık " + std::to_string(questions.size()) + " soru geliyor.");
+    context.ui.printLine("");
+
+    int correctCount = 0;
+    int sessionXp = 0;
+    bool exitRequested = false;
+    for (const Question& question : questions) {
+        const AnswerResult result = askOneQuestion(context, question);
+        if (result.exitRequested) {
+            exitRequested = true;
+            break;
+        }
+        if (result.correct) {
+            ++correctCount;
+            sessionXp += result.xpAwarded;
+        }
+    }
+    if (!exitRequested) {
+        context.ui.printLine(
+            "Tamamlandı: " + std::to_string(correctCount) + "/" +
+            std::to_string(questions.size()) +
+            " doğru, kazanılan XP: " + std::to_string(sessionXp));
+        context.ui.printLine("");
+    }
+    awardXpAndCheckLevelUp(context, sessionXp);
+    saveProgress(context);
 }
 
 void runQuickTestSession(AppContext& context) {

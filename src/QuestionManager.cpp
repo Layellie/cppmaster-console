@@ -5,7 +5,7 @@
 #include "QuestionContent.h"
 
 QuestionManager::QuestionManager() {
-    questions_.reserve(2908);
+    questions_.reserve(3488);
 
     // Topic 1: cout
     questions_.push_back(Question{
@@ -637,6 +637,8 @@ QuestionManager::QuestionManager() {
     appendSection8Questions(questions_);
     appendSection9Questions(questions_);
     appendSection10Questions(questions_);
+    appendSection11Questions(questions_);
+    appendSection12Questions(questions_);
     appendScenarioAndMatchingQuestions(questions_);
     appendSection1Questions(questions_);
 

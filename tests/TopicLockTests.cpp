@@ -52,3 +52,9 @@ TEST_CASE(TopicLock_FailedRetakeDoesNotDowngradeCompletedOrMasteredTopic) {
     CHECK(nextTopicStatusAfterQuiz(TopicStatus::NotStarted, true) == TopicStatus::Completed);
     CHECK(nextTopicStatusAfterQuiz(TopicStatus::Mastered, true) == TopicStatus::Mastered);
 }
+
+TEST_CASE(TopicLock_MasteryNeedsAnExcellentRetakeOfACompletedTopic) {
+    CHECK(nextTopicStatusAfterQuiz(TopicStatus::Completed, true, true) == TopicStatus::Mastered);
+    CHECK(nextTopicStatusAfterQuiz(TopicStatus::Completed, true, false) == TopicStatus::Completed);
+    CHECK(nextTopicStatusAfterQuiz(TopicStatus::NotStarted, true, true) == TopicStatus::Completed);
+}

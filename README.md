@@ -1,4 +1,4 @@
-![CppMaster Console: terminal C++ learning app with 100 topics and 2,908 questions](docs/banner.png)
+![CppMaster Console: terminal C++ learning app with 120 topics and 3,488 questions](docs/banner.png)
 
 # CppMaster Console
 
@@ -21,10 +21,11 @@
 # English
 
 CppMaster Console is a terminal app for learning C++ with a **Turkish
-interface**. It includes 100 lessons, 2,908 handwritten questions, hints,
-sequential topic locking, adaptive difficulty, 25 code writing exercises,
-section exams, a general final exam, and 17 runtime question generators built
-to avoid repeating the same question.
+interface**. It includes 120 lessons, 3,488 handwritten questions, hints,
+sequential topic locking, adaptive difficulty, 50 code writing exercises that
+are compiled and run against test inputs, spaced repetition, section exams, a
+general final exam, and 17 runtime question generators built to avoid
+repeating the same question.
 
 ## Quick install (Windows)
 
@@ -54,11 +55,13 @@ CPPMASTER CONSOLE
 
 Toplam XP: 75
 Seviye: Değişken Ustası (Seviye 2)
+Bugün: 12/20 soru   Seri: 3 gün   Tekrar bekleyen: 4
 
-1. Konuları Öğren   5. Kod Yazma Alıştırmaları    9. Ayarlar
-2. Hızlı Test       6. Seviye Sınavı             10. İlerlemeyi Sıfırla
-3. Günlük Tekrar    7. İstatistiklerim            0. Çıkış
-4. Hatalarımı Çöz   8. Başarımlar
+1. Konuları Öğren     6. Kod Yazma Alıştırmaları   11. Başarımlar
+2. Hızlı Test         7. Seviye Sınavı             12. Ayarlar
+3. Günlük Tekrar      8. Konu Ara                  13. İlerlemeyi Sıfırla
+4. Hatalarımı Çöz     9. Kopya Kâğıdı               0. Çıkış
+5. Zayıf Konularım   10. İstatistiklerim
 
 Seçimin:
 ```
@@ -85,13 +88,14 @@ for that question.
 
 ## Features
 
-The curriculum covers 100 topics across 10 sections. Every topic ships with a
-full lesson: explanation, syntax, example code, line by line notes, and common
-mistakes. Practice draws from 2,908 handwritten questions spanning all 11
-question types. In "Hızlı Test" (Quick Test), 17 runtime generators also create
-fresh questions on the fly through a 4 stage escalation pipeline (Normal →
-Expanded Parameters → Structural Variation → Cross Topic) so the same question
-does not come back.
+The curriculum covers 120 topics across 12 sections, from `cout` to move
+semantics, concepts, threads, CMake, and undefined behavior. Every topic ships
+with a full lesson: explanation, syntax, example code, line by line notes, and
+common mistakes. Practice draws from 3,488 handwritten questions spanning all
+11 question types. In "Hızlı Test" (Quick Test), 17 runtime generators also
+create fresh questions on the fly through a 4 stage escalation pipeline (Normal
+→ Expanded Parameters → Structural Variation → Cross Topic) so the same
+question does not come back.
 
 Topics open in order. You finish one topic before moving to the next, and
 locked topics stay hidden from the list. On first launch, your chosen starting
@@ -101,17 +105,33 @@ locking off completely in Settings.
 
 Each section has a 20 question exam, followed by a 100 question general final
 exam with a 70% pass mark gated on how much of the curriculum you finished.
-During quizzes, consecutive right answers raise the question difficulty, while
-consecutive misses bring up extra help automatically. Outside quizzes, there
-are 25 handwritten code writing exercises split across Beginner, Intermediate,
-and Advanced tiers, with completed exercises marked in the list.
+Exam questions are drawn at random and answer options are shuffled every time,
+so a retake is not a memory test. During quizzes, consecutive right answers
+raise the question difficulty, while consecutive misses bring up extra help
+automatically.
 
-Progress runs on a 10 level XP system with achievements you earn as you go,
-along with dedicated mistake review and daily review modes. Settings let you
-toggle coloured output and audio alerts, and change the question counts for
-Quick Test and topic quizzes. All user data (progress, mistakes, achievements,
-generated question history, and settings) is stored in a local `data/` folder
-that git ignores.
+There are 50 code writing exercises split across Beginner, Intermediate, and
+Advanced tiers. If the app finds a C++ compiler (`g++` or `clang++` on `PATH`,
+Visual Studio, MSYS2, or the MinGW bundled with CLion), it compiles your
+solution, runs it against several inputs, and shows the expected and actual
+output for each one. Without a compiler it checks for required elements only
+and says so on screen. Your code runs on your own machine with a time and
+memory limit; this is not a security sandbox.
+
+Questions you miss come back in the daily review after 1, 3, 7, 14, and 30
+days. A wrong answer restarts the schedule, and five right answers in a row
+retire the question. The weak topics mode practises topics where your recent
+success is below 70%, statistics show a success chart per topic, and a daily
+goal with a streak counter keeps the pace visible. Topic search ignores Turkish
+accents (`dongu` finds `döngü`), and the cheat sheet collects the syntax and
+common mistakes of the topics you have unlocked.
+
+Progress runs on a 10 level XP system with achievements you earn as you go.
+Settings let you toggle coloured output and audio alerts, and change the daily
+goal and the question counts for Quick Test and topic quizzes. All user data
+(progress, activity, mistakes, achievements, generated question history,
+settings, and your exercise solutions) is stored in a local `data/` folder that
+git ignores.
 
 ## Building from source
 
@@ -177,10 +197,13 @@ Or run the test binary directly:
 ```
 
 Tests use a small macro based runner (`TEST_CASE`) in `tests/TestRunner.h` with
-no external dependencies. A separate target, `CppMasterConsoleStressTests`,
-runs the question generation engine through 10,000+ iterations. It stays out of
-`ctest` because Debug runs take about 10 to 15 seconds (a few seconds in
-Release), which would slow down quick local runs. Run it directly when needed:
+no external dependencies. `CppMasterConsoleExerciseTests` compiles the sample
+solution of every code exercise and runs it against that exercise's own tests;
+`ctest` runs it in 4 parts and skips it when no compiler is found. A separate
+target, `CppMasterConsoleStressTests`, runs the question generation engine
+through 10,000+ iterations. It stays out of `ctest` because Debug runs take
+about 10 to 15 seconds (a few seconds in Release), which would slow down quick
+local runs. Run it directly when needed:
 
 ```bash
 ./build/Debug/CppMasterConsoleStressTests.exe
@@ -200,6 +223,7 @@ src/                Application source (CppMasterConsoleLib static library + mai
 src/generators/     Runtime question generators (17, each in its own .h/.cpp pair)
 tests/              Unit tests (CppMasterConsoleTests target)
 tests/Generators/   One test file per generator
+tests/ExerciseTests/ Checks every exercise's sample solution against its tests
 tests/StressTests/  10,000+ iteration generation stress tests (separate target)
 data/               Per user progress, statistics, and settings files (not tracked)
 docs/superpowers/   Design specs (specs/), implementation plans (plans/), roadmap.md
@@ -248,7 +272,7 @@ Other design choices:
 
 All pure logic, persistence, and `ConsoleUI` I/O behaviour (redirected streams,
 colour formatting, screen clearing, EOF handling, and Turkish UTF-8 input) are
-covered by 259 unit tests in `CppMasterConsoleTests`. Interactive `Application`
+covered by 293 unit tests in `CppMasterConsoleTests`. Interactive `Application`
 menus and full session flows are verified manually with scripted input
 scenarios, documented in the phase plans under `docs/superpowers/plans/`.
 
@@ -298,10 +322,11 @@ See [CHANGELOG.md](CHANGELOG.md) for release notes.
 # Türkçe
 
 CppMaster Console, C++ öğrenmek için yazılmış terminal tabanlı, **Türkçe** bir
-alıştırma ve sınav uygulaması. İçinde 100 konuluk müfredat, 2.908 elle yazılmış
-soru, ipucu, sıralı konu kilidi, adaptif zorluk, 25 kod yazma alıştırması,
-bölüm sınavları, genel final sınavı ve aynı soruyu tekrar etmeden çalışma
-zamanında soru üreten 17 üretici var.
+alıştırma ve sınav uygulaması. İçinde 120 konuluk müfredat, 3.488 elle yazılmış
+soru, ipucu, sıralı konu kilidi, adaptif zorluk, derlenip test girdileriyle
+çalıştırılan 50 kod yazma alıştırması, aralıklı tekrar, bölüm sınavları, genel
+final sınavı ve aynı soruyu tekrar etmeden çalışma zamanında soru üreten 17
+üretici var.
 
 ## Hızlı kurulum (Windows)
 
@@ -331,11 +356,13 @@ CPPMASTER CONSOLE
 
 Toplam XP: 75
 Seviye: Değişken Ustası (Seviye 2)
+Bugün: 12/20 soru   Seri: 3 gün   Tekrar bekleyen: 4
 
-1. Konuları Öğren   5. Kod Yazma Alıştırmaları    9. Ayarlar
-2. Hızlı Test       6. Seviye Sınavı             10. İlerlemeyi Sıfırla
-3. Günlük Tekrar    7. İstatistiklerim            0. Çıkış
-4. Hatalarımı Çöz   8. Başarımlar
+1. Konuları Öğren     6. Kod Yazma Alıştırmaları   11. Başarımlar
+2. Hızlı Test         7. Seviye Sınavı             12. Ayarlar
+3. Günlük Tekrar      8. Konu Ara                  13. İlerlemeyi Sıfırla
+4. Hatalarımı Çöz     9. Kopya Kâğıdı               0. Çıkış
+5. Zayıf Konularım   10. İstatistiklerim
 
 Seçimin:
 ```
@@ -361,12 +388,13 @@ kullanılabilir. Her ipucu seviyesi o sorudan gelecek XP'yi %25 azaltır.
 
 ## Kapsam
 
-Müfredat 10 bölüm ve 100 konudan oluşuyor. Her konuda tam ders metni var:
-açıklama, sözdizimi, örnek kod, satır satır inceleme ve yaygın hatalar. Soru
-havuzunda 11 soru tipinin tamamını kapsayan 2.908 elle yazılmış soru bulunuyor.
-"Hızlı Test" modunda buna ek olarak 17 üretici, 4 aşamalı bir üretim hattıyla
-(Normal → Genişletilmiş Parametreler → Yapısal Varyasyon → Çapraz Konu) çalışma
-zamanında tekrar etmeyen yeni sorular üretiyor.
+Müfredat 12 bölüm ve 120 konudan oluşuyor; `cout` ile başlayıp move semantics,
+concepts, thread, CMake ve undefined behavior'a kadar gidiyor. Her konuda tam
+ders metni var: açıklama, sözdizimi, örnek kod, satır satır inceleme ve yaygın
+hatalar. Soru havuzunda 11 soru tipinin tamamını kapsayan 3.488 elle yazılmış
+soru bulunuyor. "Hızlı Test" modunda buna ek olarak 17 üretici, 4 aşamalı bir
+üretim hattıyla (Normal → Genişletilmiş Parametreler → Yapısal Varyasyon →
+Çapraz Konu) çalışma zamanında tekrar etmeyen yeni sorular üretiyor.
 
 Konular kilitli gelir ve sırayla açılır. Bir konuyu bitirmeden sonrakine
 geçilemez ve kilitli konular listede görünmez. İlk açılışta seçtiğin seviye
@@ -375,15 +403,31 @@ seviye 1 ile 20 arasını, deneyimli ise 1 ile 40 arasını açar. İsteyen kili
 sistemini Ayarlar'dan tamamen kapatabilir.
 
 Her bölüm sonunda 20 soruluk bir sınav, müfredat ilerledikçe açılan 100 soruluk
-bir genel final sınavı var (%70 geçme notu). Test sırasında art arda doğru
-cevaplar zorluğu yükseltir, art arda yanlışlar otomatik ek yardım açar. Testler
-dışında Başlangıç, Orta ve İleri seviyelerine ayrılmış 25 elle yazılmış kod
-yazma alıştırması bulunur ve bitenler listede işaretlenir.
+bir genel final sınavı var (%70 geçme notu). Sınav soruları havuzdan rastgele
+seçilir ve şıklar her seferinde karıştırılır; sınavı tekrarlamak ezber testine
+dönüşmez. Test sırasında art arda doğru cevaplar zorluğu yükseltir, art arda
+yanlışlar otomatik ek yardım açar.
 
-İlerleme 10 seviyelik XP sistemi, kazanılan başarımlar, yanlış tekrarı ve
-günlük tekrar akışlarıyla takip edilir. Renkli çıktı, sesli uyarı, Hızlı Test
-ve konu testi soru sayıları Ayarlar'dan değiştirilebilir. İlerleme, yanlış
-kayıtları, başarımlar, üretilen soru geçmişi ve ayarlar git tarafından takip
+Başlangıç, Orta ve İleri seviyelerine ayrılmış 50 kod yazma alıştırması var.
+Uygulama bir C++ derleyicisi bulursa (`PATH` üzerindeki `g++` veya `clang++`,
+Visual Studio, MSYS2 ya da CLion ile gelen MinGW) çözümünü derler, birkaç
+girdiyle çalıştırır, her biri için beklenen ve çıkan sonucu gösterir.
+Derleyici yoksa yalnızca gerekli öğeleri arar ve bunu ekranda söyler. Kodun
+kendi bilgisayarında, süre ve bellek sınırıyla çalışır; bu bir güvenlik
+sandbox'ı değildir.
+
+Yanlış yaptığın sorular 1, 3, 7, 14 ve 30 gün sonra günlük tekrarda karşına
+çıkar. Yanlış cevap takvimi baştan başlatır, art arda beş doğru cevap soruyu
+listeden düşürür. Zayıf Konularım son başarısı %70'in altındaki konuları
+çalıştırır, istatistikler konu bazında başarı grafiği gösterir, günlük hedef ve
+seri sayacı tempoyu görünür kılar. Konu araması Türkçe karakter gözetmez
+(`dongu` yazınca `döngü` bulunur), Kopya Kâğıdı da açtığın konuların
+sözdizimini ve yaygın hatalarını tek ekranda toplar.
+
+İlerleme 10 seviyelik XP sistemi ve kazanılan başarımlarla takip edilir. Renkli
+çıktı, sesli uyarı, günlük hedef, Hızlı Test ve konu testi soru sayıları
+Ayarlar'dan değiştirilebilir. İlerleme, etkinlik, yanlış kayıtları, başarımlar,
+üretilen soru geçmişi, ayarlar ve alıştırma çözümlerin git tarafından takip
 edilmeyen `data/` klasöründe tutulur.
 
 ## Geliştirici olarak derleme
@@ -450,8 +494,10 @@ Veya test dosyasını doğrudan çalıştır:
 ```
 
 Testler `tests/TestRunner.h` içindeki makro tabanlı (`TEST_CASE`) küçük bir
-çalıştırıcı kullanır ve dış bağımlılığı yoktur. Ayrı bir hedef olan
-`CppMasterConsoleStressTests`, soru üretim motorunu 10.000'den fazla
+çalıştırıcı kullanır ve dış bağımlılığı yoktur. `CppMasterConsoleExerciseTests`
+her alıştırmanın örnek çözümünü derleyip o alıştırmanın testleriyle çalıştırır;
+`ctest` bunu 4 parça hâlinde yürütür, derleyici bulunamazsa atlar. Ayrı bir
+hedef olan `CppMasterConsoleStressTests`, soru üretim motorunu 10.000'den fazla
 iterasyonla sınar. Debug derlemesinde yaklaşık 10 ila 15 saniye sürdüğü için
 (Release'de birkaç saniye) günlük test döngüsünü yavaşlatmaması adına `ctest`
 dışında bırakılmıştır; gerektiğinde elle çalıştırılır:
@@ -473,6 +519,7 @@ src/                Uygulama kaynak kodu (CppMasterConsoleLib statik kütüphane
 src/generators/     Çalışma zamanı soru üreticileri (17 adet, her biri kendi .h/.cpp çiftinde)
 tests/              Birim testleri (CppMasterConsoleTests hedefi)
 tests/Generators/   Her üretici için ayrı test dosyası
+tests/ExerciseTests/ Alıştırmaların örnek çözümlerini kendi testleriyle doğrular
 tests/StressTests/  10.000+ iterasyonluk üretim stres testleri (ayrı hedef)
 data/               Kullanıcıya özel ilerleme, istatistik ve ayar dosyaları (git'e dahil değil)
 docs/superpowers/   Tasarım dokümanları (specs/), uygulama planları (plans/), roadmap.md
@@ -521,7 +568,7 @@ Diğer tasarım kararları:
 
 `src/` altındaki saf iş mantığı, dosya kalıcılığı ve `ConsoleUI` G/Ç
 davranışları (yönlendirilmiş akışlar, renkli biçimlendirme, ekran temizleme,
-EOF yönetimi ve Türkçe UTF-8 girdisi) `CppMasterConsoleTests` içindeki 259
+EOF yönetimi ve Türkçe UTF-8 girdisi) `CppMasterConsoleTests` içindeki 293
 birim testiyle kapsanır. Etkileşimli `Application` menüleri ve uçtan uca oturum
 akışları, `docs/superpowers/plans/` altındaki faz planlarında kayıtlı elle
 hazırlanmış giriş senaryolarıyla doğrulanır.

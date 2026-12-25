@@ -591,7 +591,7 @@ void appendSection2Questions(std::vector<Question>& questions) {
         .type = QuestionType::TrueFalse, .difficulty = Difficulty::Easy,
         .prompt = "int a = 5; a -= 2; işleminden sonra a'nın değeri 3'tür.",
         .acceptedAnswers = {"1"},
-        .explanation = "5 - 2 = 3.",
+        .explanation = "a -= 2, a = a - 2 demektir; 5 - 2 = 3.",
         .baseXp = 10,
     });
     questions.push_back(Question{

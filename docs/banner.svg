@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2560 1280" width="2560" height="1280" role="img"
-     aria-label="CppMaster Console — terminal-based C++ learning app with a 100-topic curriculum and 2,908 questions">
+     aria-label="CppMaster Console — terminal-based C++ learning app with a 120-topic curriculum and 3,488 questions">
   <!-- Source of truth for docs/banner.png. Kept as SVG so the numbers below
        are a one-line edit next time the question bank grows, rather than an
        image nobody can update. See docs/banner.md for how to regenerate the
@@ -38,15 +38,15 @@
 
   <text class="mono" x="140" y="622" font-size="30" fill="#1f6f43" letter-spacing="2">========================================</text>
 
-  <text class="sans gray" x="140" y="722" font-size="46">A full <tspan class="white" font-weight="700">100-topic</tspan> C++ curriculum in your terminal —</text>
+  <text class="sans gray" x="140" y="722" font-size="46">A full <tspan class="white" font-weight="700">120-topic</tspan> C++ curriculum in your terminal —</text>
   <text class="sans gray" x="140" y="784" font-size="46">exams, adaptive difficulty and a generator that</text>
   <text class="sans gray" x="140" y="846" font-size="46">never repeats a question.</text>
 
   <!-- Stats. Update these three numbers together with the README text. -->
-  <text class="sans green" x="140" y="1010" font-size="76" font-weight="700">100</text>
+  <text class="sans green" x="140" y="1010" font-size="76" font-weight="700">120</text>
   <text class="sans dim"   x="140" y="1064" font-size="26" letter-spacing="3.5">TOPICS</text>
 
-  <text class="sans green" x="330" y="1010" font-size="76" font-weight="700">2.908</text>
+  <text class="sans green" x="330" y="1010" font-size="76" font-weight="700">3.488</text>
   <text class="sans dim"   x="330" y="1064" font-size="26" letter-spacing="3.5">QUESTIONS</text>
 
   <text class="sans green" x="640" y="1010" font-size="76" font-weight="700">C++20</text>
@@ -71,25 +71,25 @@
   <text class="mono green" x="1348" y="646" font-size="27">1.</text>
   <text class="mono gray"  x="1392" y="646" font-size="27">Konuları Öğren</text>
   <text class="mono green" x="1852" y="646" font-size="27">6.</text>
-  <text class="mono gray"  x="1896" y="646" font-size="27">Seviye Sınavı</text>
+  <text class="mono gray"  x="1896" y="646" font-size="27">Kod Yazma</text>
 
   <text class="mono green" x="1348" y="696" font-size="27">2.</text>
   <text class="mono gray"  x="1392" y="696" font-size="27">Hızlı Test</text>
   <text class="mono green" x="1852" y="696" font-size="27">7.</text>
-  <text class="mono gray"  x="1896" y="696" font-size="27">İstatistiklerim</text>
+  <text class="mono gray"  x="1896" y="696" font-size="27">Seviye Sınavı</text>
 
   <text class="mono green" x="1348" y="746" font-size="27">3.</text>
   <text class="mono gray"  x="1392" y="746" font-size="27">Günlük Tekrar</text>
   <text class="mono green" x="1852" y="746" font-size="27">8.</text>
-  <text class="mono gray"  x="1896" y="746" font-size="27">Başarımlar</text>
+  <text class="mono gray"  x="1896" y="746" font-size="27">Konu Ara</text>
 
   <text class="mono green" x="1348" y="796" font-size="27">4.</text>
   <text class="mono gray"  x="1392" y="796" font-size="27">Hatalarımı Çöz</text>
   <text class="mono green" x="1852" y="796" font-size="27">9.</text>
-  <text class="mono gray"  x="1896" y="796" font-size="27">Ayarlar</text>
+  <text class="mono gray"  x="1896" y="796" font-size="27">Kopya Kâğıdı</text>
 
   <text class="mono green" x="1348" y="846" font-size="27">5.</text>
-  <text class="mono gray"  x="1392" y="846" font-size="27">Kod Yazma</text>
+  <text class="mono gray"  x="1392" y="846" font-size="27">Zayıf Konularım</text>
   <text class="mono dim"   x="1852" y="846" font-size="27">0.</text>
   <text class="mono dim"   x="1896" y="846" font-size="27">Çıkış</text>
 

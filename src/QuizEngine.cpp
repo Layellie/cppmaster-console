@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cctype>
 #include <cstddef>
+#include <string_view>
 
 namespace {
 
@@ -82,10 +83,47 @@ std::string extractDigitSequence(const std::string& text) {
     return result;
 }
 
+// Blanks out comments and the contents of quotes, so brackets that are only
+// data ('(' in a bracket-matching exercise) aren't counted as code.
+std::string withoutLiteralsAndComments(const std::string& code) {
+    std::string result;
+    result.reserve(code.size());
+    std::size_t index = 0;
+    while (index < code.size()) {
+        const char character = code[index];
+        const char next = index + 1 < code.size() ? code[index + 1] : '\0';
+        if (character == '/' && (next == '/' || next == '*')) {
+            const std::string_view terminator = next == '/' ? "\n" : "*/";
+            const std::size_t end = code.find(terminator, index + 2);
+            if (end == std::string::npos) {
+                break;
+            }
+            index = end + terminator.size();
+            continue;
+        }
+        // An apostrophe right after a digit or letter is a digit separator
+        // (1'000), not the start of a character literal.
+        const bool isDigitSeparator =
+            character == '\'' && index > 0 &&
+            std::isalnum(static_cast<unsigned char>(code[index - 1])) != 0;
+        if ((character == '"' || character == '\'') && !isDigitSeparator) {
+            ++index;
+            while (index < code.size() && code[index] != character && code[index] != '\n') {
+                index += code[index] == '\\' ? 2U : 1U;
+            }
+            ++index;
+            continue;
+        }
+        result.push_back(character);
+        ++index;
+    }
+    return result;
+}
+
 bool isBalanced(const std::string& code) {
     int parenDepth = 0;
     int braceDepth = 0;
-    for (const char character : code) {
+    for (const char character : withoutLiteralsAndComments(code)) {
         switch (character) {
             case '(':
                 ++parenDepth;
@@ -222,14 +260,51 @@ bool matchesTrueFalse(const Question& question, const std::string& rawAnswer) {
     });
 }
 
+bool isIdentifierCharacter(char character) {
+    return std::isalnum(static_cast<unsigned char>(character)) != 0 || character == '_';
+}
+
+// "auto [a,b]=p;" and "auto [a, b] = p;" are the same line of code, so a
+// space only counts where it separates two words ("int x") or sits inside
+// quotes, where it is part of the text.
+std::string normalizeCodeSpacing(const std::string& code) {
+    const std::string collapsed = collapseWhitespace(code);
+    std::string result;
+    result.reserve(collapsed.size());
+    char openQuote = '\0';
+    for (std::size_t index = 0; index < collapsed.size(); ++index) {
+        const char character = collapsed[index];
+        const bool isEscaped = index > 0 && collapsed[index - 1] == '\\';
+        if ((character == '"' || character == '\'') && !isEscaped) {
+            if (openQuote == '\0') {
+                openQuote = character;
+            } else if (openQuote == character) {
+                openQuote = '\0';
+            }
+        }
+        // collapseWhitespace trimmed both ends, so a space always has a
+        // neighbour on each side.
+        if (character == ' ' && openQuote == '\0' &&
+            !(isIdentifierCharacter(collapsed[index - 1]) &&
+              isIdentifierCharacter(collapsed[index + 1]))) {
+            continue;
+        }
+        result.push_back(character);
+    }
+    return result;
+}
+
 bool matchesAnyAcceptedCaseSensitiveWhitespaceNormalized(
     const Question& question, const std::string& rawAnswer, bool strictCaseSensitivity) {
-    std::string normalizedAnswer = collapseWhitespace(rawAnswer);
+    // Spacing in program output is significant, unlike spacing in code.
+    const auto normalize = question.type == QuestionType::PredictOutput ? collapseWhitespace
+                                                                       : normalizeCodeSpacing;
+    std::string normalizedAnswer = normalize(rawAnswer);
     if (!strictCaseSensitivity) {
         normalizedAnswer = lowerAscii(normalizedAnswer);
     }
     for (const std::string& accepted : question.acceptedAnswers) {
-        std::string normalizedAccepted = collapseWhitespace(accepted);
+        std::string normalizedAccepted = normalize(accepted);
         if (!strictCaseSensitivity) {
             normalizedAccepted = lowerAscii(normalizedAccepted);
         }
