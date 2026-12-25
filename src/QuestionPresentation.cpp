@@ -1,6 +1,7 @@
 #include "QuestionPresentation.h"
 
 #include <algorithm>
+#include <array>
 #include <cstddef>
 #include <string>
 #include <string_view>
@@ -13,14 +14,13 @@ bool isClosingOption(std::string_view option) {
     return option.starts_with("Hepsi") || option.starts_with("Hiçbiri");
 }
 
+constexpr std::array<std::string_view, 7> kOptionReferences = {
+    "A ve B", "A ve C", "B ve C", "A ve D", "B ve D", "C ve D", "ukarıdaki"};
+
 bool refersToOtherOptions(std::string_view option) {
-    for (const std::string_view reference :
-         {"A ve B", "A ve C", "B ve C", "A ve D", "B ve D", "C ve D", "ukarıdaki"}) {
-        if (option.find(reference) != std::string_view::npos) {
-            return true;
-        }
-    }
-    return false;
+    return std::ranges::any_of(kOptionReferences, [option](std::string_view reference) {
+        return option.find(reference) != std::string_view::npos;
+    });
 }
 
 }  // namespace

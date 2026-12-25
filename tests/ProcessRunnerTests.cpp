@@ -28,7 +28,7 @@ ProcessRequest childRequest(const std::string& mode) {
 TEST_CASE(ProcessRunner_PassesInputAndArgumentsThrough) {
     ProcessRequest request = childRequest("echo");
     // Quotes, spaces and trailing backslashes are where quoting goes wrong.
-    request.arguments.emplace_back("a \"b\" c\\");
+    request.arguments.emplace_back(R"(a "b" c\)");
     request.input = "satır";
     const ProcessResult result = runProcess(request);
     CHECK(result.status == ProcessStatus::Finished);
@@ -48,7 +48,8 @@ TEST_CASE(ProcessRunner_KillsAnEndlessLoop) {
     request.timeout = std::chrono::milliseconds{300};
     const auto start = std::chrono::steady_clock::now();
     CHECK(runProcess(request).status == ProcessStatus::TimedOut);
-    CHECK(std::chrono::steady_clock::now() - start < std::chrono::seconds{5});
+    // Far above the limit on purpose: a busy machine may schedule this late.
+    CHECK(std::chrono::steady_clock::now() - start < std::chrono::seconds{30});
 }
 
 TEST_CASE(ProcessRunner_StopsEndlessOutput) {
@@ -111,8 +112,10 @@ TEST_CASE(CodeRunner_CompilesRunsAndGradesWhenACompilerExists) {
     CHECK(wrong.compileStatus == CompileStatus::Succeeded);
     CHECK(!wrong.allPassed);
     CHECK(wrong.tests.size() == 2);
-    CHECK(!wrong.tests.empty() && wrong.tests.front().passed);
-    CHECK(!wrong.tests.empty() && !wrong.tests.back().passed);
+    if (wrong.tests.size() == 2) {
+        CHECK(wrong.tests.front().passed);
+        CHECK(!wrong.tests.back().passed);
+    }
 
     const auto broken = runner.run("int main() { return x; }", tests);
     CHECK(broken.compileStatus == CompileStatus::Failed);

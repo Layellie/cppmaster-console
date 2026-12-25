@@ -14,7 +14,7 @@ struct ProcessRequest {
     std::string input;                     // what the process reads from stdin
     std::vector<std::string> environment;  // "NAME=value" UTF-8 entries; empty = inherit
     std::chrono::milliseconds timeout{10'000};
-    std::size_t maxOutputBytes = 64U * 1024U;
+    std::size_t maxOutputBytes = std::size_t{64} * 1024;
     std::uint64_t memoryLimitBytes = 0;  // 0 = no limit
 };
 
